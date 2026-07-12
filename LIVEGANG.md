@@ -65,10 +65,17 @@ komplett **ohne** Domain-Zugriff, Teil A kann parallel laufen.
 
 ---
 
-## Teil B: GitHub + Cloudflare Pages einrichten (ohne Domain möglich)
+## Teil B: GitHub + Cloudflare Pages — ✅ komplett erledigt (12.07.2026)
 
-**1. GitHub-Repo — ✅ erledigt (12.07.2026):**
-`https://github.com/maierautomations/gpm_website` (privat), `main` ist gepusht.
+- GitHub-Repo: `https://github.com/maierautomations/gpm_website` (privat)
+- Cloudflare-Pages-Projekt `gpm-website`, verbunden mit dem Repo
+- **Live-Vorschau: https://gpm-website.pages.dev** – alle 10 Seiten, alle
+  11 Redirect-Regeln und die 404-Seite getestet, alles grün.
+- **Updates künftig:** einfach auf `main` pushen → Cloudflare baut und
+  deployed automatisch (~2–3 Min). Pushes auf andere Branches bekommen
+  eigene Vorschau-URLs.
+
+Die folgenden Schritte 2–4 sind damit erledigt und bleiben nur als Referenz:
 
 **2. Cloudflare-Konto anlegen** (Free-Plan reicht): https://dash.cloudflare.com
 
