@@ -54,6 +54,15 @@ export const betrieb = {
 
   mitnahme: "Alle Speisen und Getränke auch zum Mitnehmen.",
   parken: "Kostenlose Parkplätze direkt am Laden.",
+  /** ÖPNV – bestätigt von Dominik (12.07.2026). */
+  bushaltestelle: "Lüderitzstraße",
+
+  /**
+   * Familiengeschichte – bestätigt von Dominik (12.07.2026):
+   * Opa hat 1968 gegründet (selbst aufgebaut, nicht geschenkt bekommen),
+   * Roland führt den Betrieb in 2. Generation. Dominik wäre die 3.
+   */
+  generation: 2,
 
   /** Ausgehender Maps-Link – NIE als iframe einbetten (PRD §10). */
   routeUrl:
@@ -75,6 +84,11 @@ export const betrieb = {
   event: {
     name: "Maier's Eventgastronomie",
     gebiet: "Kiel und ganz Schleswig-Holstein",
+    /** Event-Fakten bestätigt von Dominik (12.07.2026). */
+    saison: "Mai bis Ende September",
+    leistungen:
+      "Schwenkgrill mit Bratwurst und Krakauer, Pommes-Stand und Imbisswagen mit Burgern, Hot Dogs und mehr",
+    referenzen: ["Kieler Woche", "Seebrückenfest in Schönberg"],
   },
 } as const;
 

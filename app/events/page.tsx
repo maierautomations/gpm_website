@@ -3,7 +3,6 @@ import { Bild } from "@/components/Bild";
 import { Button } from "@/components/Button";
 import { Container } from "@/components/Container";
 import { KaroKante } from "@/components/KaroKante";
-import { Platzhalter } from "@/components/Platzhalter";
 import { SectionEyebrow } from "@/components/SectionEyebrow";
 import { MailIcon, TelefonIcon } from "@/components/icons";
 import { betrieb } from "@/lib/betrieb";
@@ -47,11 +46,8 @@ export default function Events() {
           <p className="mt-6 max-w-2xl text-lg text-ink-soft">
             Ob Firmenfeier, Hochzeit, Vereinsfest oder Stadtfest: Wir kommen
             mit Grill und Team zu euch – in Kiel und ganz Schleswig-Holstein.
-            Seit über 50 Jahren machen wir Veranstaltungen satt:{" "}
-            <Platzhalter>
-              typische Leistungen, z. B. Currywurst-Stand, Grillwagen,
-              Getränke, Größenordnung von–bis Gäste
-            </Platzhalter>
+            Seit über 50 Jahren machen wir Veranstaltungen satt: mit{" "}
+            {betrieb.event.leistungen}.
           </p>
         </Container>
         <KaroKante />
@@ -72,11 +68,10 @@ export default function Events() {
               />
             ))}
           </div>
-          <p className="mt-4 max-w-2xl text-sm text-ink-mute">
-            <Platzhalter>
-              2–3 Referenzen (z. B. Feste/Auftraggeber, die genannt werden
-              dürfen)
-            </Platzhalter>
+          <p className="mt-4 max-w-2xl text-ink-soft">
+            Von {betrieb.event.saison} sind wir draußen unterwegs – ihr findet
+            uns zum Beispiel auf der {betrieb.event.referenzen[0]} und beim{" "}
+            {betrieb.event.referenzen[1]}.
           </p>
         </Container>
       </section>

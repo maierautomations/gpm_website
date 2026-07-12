@@ -3,7 +3,6 @@ import { Bild } from "@/components/Bild";
 import { Button } from "@/components/Button";
 import { Container } from "@/components/Container";
 import { KaroKante } from "@/components/KaroKante";
-import { Platzhalter } from "@/components/Platzhalter";
 import { SectionEyebrow } from "@/components/SectionEyebrow";
 import { RouteIcon } from "@/components/icons";
 import { adresseZeile, betrieb } from "@/lib/betrieb";
@@ -51,22 +50,21 @@ export default function UeberUns() {
           </h1>
           <div className="mt-6 max-w-2xl space-y-4 text-lg text-ink-soft">
             <p>
-              <Platzhalter>
-                Wer hat 1968 gegründet? Kurze Gründungsgeschichte, 2–3 Sätze.
-              </Platzhalter>
+              Angefangen hat alles 1968: Roland Maiers Vater hat den Imbiss am
+              Langen Rehm eröffnet – nichts geschenkt bekommen, sondern von
+              Grund auf selbst aufgebaut.
             </p>
             <p>
-              Heute führt {betrieb.inhaber} den Betrieb{" "}
-              <Platzhalter>seit wann / in wievielter Generation</Platzhalter>.
+              Heute führt {betrieb.inhaber} den Betrieb in zweiter Generation.
               Was sich seit 1968 nicht geändert hat: Es kommt nur auf den
               Grill, was wir selbst gern essen – frisch, ehrlich und ohne
               Schnickschnack.
             </p>
             <p>
-              <Platzhalter>
-                1 Anekdote oder Besonderheit, z. B. Stammgäste seit
-                Jahrzehnten, Jahrmarkt-Historie o. ä.
-              </Platzhalter>
+              Und im Sommer stehen wir nicht nur am Langen Rehm: Von{" "}
+              {betrieb.event.saison} sind wir mit Schwenkgrill und Imbisswagen
+              auf Festen in ganz Schleswig-Holstein unterwegs – von der Kieler
+              Woche bis zum Seebrückenfest in Schönberg.
             </p>
           </div>
         </Container>

@@ -31,12 +31,7 @@ const heroBadges = [
 const warumMaier = [
   {
     titel: "Seit 1968",
-    text: (
-      <>
-        Ein Familienbetrieb, drei <Platzhalter>Anzahl</Platzhalter>{" "}
-        Generationen Erfahrung am Grill.
-      </>
-    ),
+    text: "Ein Familienbetrieb, zwei Generationen Erfahrung am Grill.",
     Icon: SternIcon,
   },
   {

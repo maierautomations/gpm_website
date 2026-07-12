@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Button } from "@/components/Button";
 import { Container } from "@/components/Container";
 import { KaroKante } from "@/components/KaroKante";
-import { Platzhalter } from "@/components/Platzhalter";
 import { SectionEyebrow } from "@/components/SectionEyebrow";
 import {
   MailIcon,
@@ -130,7 +129,7 @@ export default function Kontakt() {
         </h2>
         <p className="mt-3 max-w-2xl text-lg text-ink-soft">{betrieb.parken}</p>
         <p className="mt-2 max-w-2xl text-ink-soft">
-          <Platzhalter>Buslinie/Haltestelle, falls gewünscht</Platzhalter>
+          Mit dem Bus: Haltestelle {betrieb.bushaltestelle}.
         </p>
         <div className="mt-6">
           <Button href={betrieb.routeUrl} extern>
