@@ -5,7 +5,6 @@ import { Button } from "@/components/Button";
 import { Container } from "@/components/Container";
 import { KaroKante } from "@/components/KaroKante";
 import { OeffnungszeitenBox } from "@/components/OeffnungszeitenBox";
-import { Platzhalter } from "@/components/Platzhalter";
 import { SectionEyebrow } from "@/components/SectionEyebrow";
 import { StickyCallBar } from "@/components/StickyCallBar";
 import {
@@ -26,6 +25,25 @@ const heroBadges = [
   "364 Tage im Jahr geöffnet",
   "Familienbetrieb seit 1968",
   "Alles auch zum Mitnehmen",
+] as const;
+
+/**
+ * Echte Google-Rezensionen, von Dominik ausgewählt (12.07.2026) und aus
+ * dem Englischen übersetzt. Nachnamen aus Datenschutz-Vorsicht abgekürzt.
+ */
+const gaesteZitate = [
+  {
+    name: "Mohammad B.",
+    text: "Die Burger kann ich zu 100 % empfehlen. Freundliche amerikanische Atmosphäre, viele Parkplätze vorhanden. Richtig schnell und lecker.",
+  },
+  {
+    name: "Raymond Z.",
+    text: "Freundlicher Imbiss mit typischen Grillgerichten wie Burgern, Hot Dogs, Döner und Gyros. Faire Preise, schön eingerichtet und immer sauber.",
+  },
+  {
+    name: "Rob J.",
+    text: "Einen weiteren Besuch wert. Was für großartige Burger!",
+  },
 ] as const;
 
 const warumMaier = [
@@ -103,6 +121,26 @@ export default function Startseite() {
         <OeffnungszeitenBox />
       </Container>
 
+      {/* 2b. Wochenangebote-Teaser (ergänzt 12.07.2026): gleiche rote
+          Rahmen-Optik wie die „Diese Woche“-Box auf /angebote */}
+      <Container className="pb-8">
+        <div className="flex flex-col items-start gap-5 border-2 border-maier-rot bg-white p-5 sm:flex-row sm:items-center sm:justify-between md:p-7">
+          <div>
+            <SectionEyebrow>Wochenangebote · Jeden Montag neu</SectionEyebrow>
+            <h2 className="mt-1 font-display text-3xl font-bold uppercase tracking-wide">
+              Jede Woche ein anderes Thema
+            </h2>
+            <p className="mt-2 max-w-xl text-lg text-ink-soft">
+              Acht Themenwochen im festen Wechsel – Burger, Döner, Schnitzel,
+              Croques &amp; Co. als Menü-Angebote, die ganze Woche lang.
+            </p>
+          </div>
+          <Button href="/angebote" className="shrink-0">
+            Zu den Angeboten
+          </Button>
+        </div>
+      </Container>
+
       {/* 3. Bestseller */}
       <section className="bg-cream-deep/50">
         <Container className="py-12 md:py-16">
@@ -167,13 +205,32 @@ export default function Startseite() {
           Das sagen unsere Gäste
         </h2>
         <p className="mt-4 max-w-2xl text-lg text-ink-soft">
-          Unsere Gäste loben bei Google vor allem: die Currywurst, die frischen
-          Pommes – und dass es bei uns immer sauber ist.
+          Unsere Gäste loben bei Google vor allem die Burger, die fairen
+          Preise – und dass es bei uns immer sauber ist.
         </p>
-        <p className="mt-2 max-w-2xl text-sm">
-          <Platzhalter>
-            1–2 echte Zitate, wenn Dominik welche auswählt
-          </Platzhalter>
+        <div className="mt-8 grid gap-4 md:grid-cols-3">
+          {gaesteZitate.map((zitat) => (
+            <figure
+              key={zitat.name}
+              className="flex flex-col border-2 border-cream-deep bg-white p-5"
+            >
+              <div className="flex gap-0.5 text-senf">
+                {Array.from({ length: 5 }, (_, i) => (
+                  <SternIcon key={i} aria-hidden="true" className="h-4 w-4" />
+                ))}
+                <span className="sr-only">5 von 5 Sternen</span>
+              </div>
+              <blockquote className="mt-3 flex-1 text-ink-soft">
+                „{zitat.text}“
+              </blockquote>
+              <figcaption className="mt-3 text-sm font-medium text-ink-mute">
+                {zitat.name} · Google-Rezension
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+        <p className="mt-3 text-sm text-ink-mute">
+          Aus dem Englischen übersetzt.
         </p>
         <div className="mt-5">
           <Button href={betrieb.bewertungenUrl} variante="sekundaer" extern>

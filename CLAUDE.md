@@ -5,9 +5,10 @@ Relaunch von grillpartner-maier.de: statische Marketing-Website für einen Imbis
 ## Quellen der Wahrheit (in dieser Reihenfolge)
 
 1. `PRD.md` – alle Anforderungen, Fakten, Copy, Design-Tokens. **Vor jeder Phase den relevanten Abschnitt lesen.**
-2. `content/speisekarte.json` – einzige Quelle für Gerichte und Preise.
-3. `assets/` – echte Fotos + Speisekarten-Scans (Referenz, wird nicht deployed).
-4. `PROMPTS.md` – Phasenplan.
+2. `content/speisekarte.json` – einzige Quelle für Gerichte und Preise (inkl. Warmgetränke + Softeis).
+3. `content/wochenangebote.json` – einzige Quelle für die 8 Themenwochen und Angebotspreise. Rotation (KW 1 = Burger Woche, 8er-Zyklus ab Anker 29.12.2025) ist gegen den gedruckten Jahresplaner 2026 verifiziert – Zyklus-Logik in `lib/wochenangebote.ts`, nicht anfassen ohne neuen Planer-Scan.
+4. `assets/` – echte Fotos + Scans: Speisekarte, Angebots-Plakate (`wochenangebote/`), Jahresplaner (`kalender/`), Getränke (Referenz, wird nicht deployed).
+5. `PROMPTS.md` – Phasenplan.
 
 ## Stack
 
@@ -38,7 +39,7 @@ node scripts/bilder-optimieren.mjs   # Bilder aus assets/originale -> public/bil
 ## Content-Regeln
 
 - Alle UI-Texte Deutsch, **Du-Form**, bodenständig-norddeutsch. Verboten: „kulinarische Reise", „Genussmomente", „Gaumenfreuden" und ähnliche Floskeln.
-- Preise/Gerichte AUSSCHLIESSLICH aus `content/speisekarte.json`. Nie Preise erfinden, runden oder hardcoden. Format: `X,XX €`. Stand 12.07.2026: komplett gegen die Scans verifiziert, keine offenen `pruefen`-Flags.
+- Preise/Gerichte AUSSCHLIESSLICH aus `content/speisekarte.json`, Wochenangebote aus `content/wochenangebote.json`. Nie Preise erfinden, runden oder hardcoden. Format: `X,XX €`. Stand 12.07.2026: beide komplett gegen die Scans verifiziert, keine offenen `pruefen`-Flags. Offen: Slush-Preise (Scan fehlt).
 - Betriebsfakten (Zeiten, Adresse, Telefon) nur aus PRD §2.1, zentral in `lib/betrieb.ts` gepflegt. Öffnungszeiten sind 11:00–21:00 (NICHT 22:00 – das stand nur auf der alten Website).
 - Unbekannte Fakten NIE erfinden: als `[PLATZHALTER: …]` einfügen und am Ende der Antwort auflisten. Items mit `"pruefen": true` im Dev-Modus sichtbar markieren.
 
