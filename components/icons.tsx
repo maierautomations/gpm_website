@@ -134,6 +134,45 @@ export function SchliessenIcon({ className }: IconProps) {
   );
 }
 
+export function FlammeIcon({ className }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M12 2s1 2.4 1 4.2c0 1.7-1.1 2.9-2.8 2.9C8.5 9.1 7.2 7.9 7.2 6l0-.6C5.2 7.8 4 10.3 4 12.9 4 17.4 7.6 21 12 21s8-3.6 8-8.1c0-5.4-4.1-9.3-8-10.9Zm-.2 16.4c-1.5 0-2.7-1.2-2.7-2.7 0-1.4 0.9-2.4 2.4-2.7 1.5-.3 3-1 3.8-2.2.3.9.5 1.9.5 2.9 0 2.6-1.7 4.7-4 4.7Z" />
+    </svg>
+  );
+}
+
+export function HerzIcon({ className }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M12 21S3 15.1 3 8.8C3 5.9 5.2 4 7.7 4c1.7 0 3.3.9 4.3 2.4C13 4.9 14.6 4 16.3 4 18.8 4 21 5.9 21 8.8 21 15.1 12 21 12 21Z" />
+    </svg>
+  );
+}
+
+export function EisIcon({ className }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M12 1.8c2.6 0 4.8 1.9 5.3 4.4a3.3 3.3 0 0 1-1 6.4H7.7a3.3 3.3 0 0 1-1-6.4C7.2 3.7 9.4 1.8 12 1.8ZM8.2 14h7.6l-3.1 7.4a.8.8 0 0 1-1.4 0L8.2 14Z" />
+    </svg>
+  );
+}
+
 export function FacebookIcon({ className }: IconProps) {
   return (
     <svg

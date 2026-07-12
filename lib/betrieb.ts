@@ -27,8 +27,12 @@ export const betrieb = {
     link: "tel:+49431203615",
     international: "+49 431 203615",
   },
-  // Mobilnummer der alten Website (0173 4661549) bewusst nicht aufgeführt –
-  // [KLÄREN: soll die mit auf die neue Seite?] (PRD §2.1)
+
+  /** Mobilnummer – laut Dominik (12.07.2026) mit auf die neue Seite. */
+  mobil: {
+    anzeige: "0173 466 15 49",
+    link: "tel:+491734661549",
+  },
 
   email: "maierrolandg60@aol.com",
 
@@ -37,7 +41,8 @@ export const betrieb = {
     taeglich: "11:00–21:00 Uhr",
     warmeKueche: "bis 20:30 Uhr",
     tageProJahr: 364,
-    // [PLATZHALTER: welcher eine Tag im Jahr ist geschlossen? Vermutlich 24.12.]
+    /** Der eine geschlossene Tag im Jahr (bestätigt von Dominik, 12.07.2026). */
+    geschlossenAm: "24.12.",
     kurzform: "Täglich 11:00–21:00 Uhr",
   },
 
@@ -52,6 +57,13 @@ export const betrieb = {
 
   /** Ausgehender Maps-Link – NIE als iframe einbetten (PRD §10). */
   routeUrl:
+    "https://www.google.com/maps/search/?api=1&query=Grill-Partner+Maier+Langer+Rehm+25+24149+Kiel",
+
+  /**
+   * „Bewertungen bei Google lesen" (PRD §6.1, Abschnitt 6) – gleiche
+   * Maps-Suche, dort hängen die Rezensionen am Firmenprofil.
+   */
+  bewertungenUrl:
     "https://www.google.com/maps/search/?api=1&query=Grill-Partner+Maier+Langer+Rehm+25+24149+Kiel",
 
   socials: {

@@ -44,6 +44,14 @@ export function Footer() {
               </li>
               <li>
                 <a
+                  href={betrieb.mobil.link}
+                  className="inline-block py-1.5 underline-offset-2 hover:underline"
+                >
+                  Mobil: {betrieb.mobil.anzeige}
+                </a>
+              </li>
+              <li>
+                <a
                   href={`mailto:${betrieb.email}`}
                   className="inline-block py-1.5 underline-offset-2 hover:underline"
                 >

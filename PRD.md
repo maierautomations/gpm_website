@@ -22,12 +22,12 @@ Relaunch von **grillpartner-maier.de** für den Imbiss **Grill-Partner Maier** (
 | Inhaber | Roland Maier |
 | Adresse | Langer Rehm 25, 24149 Kiel (Stadtteil Neumühlen-Dietrichsdorf) |
 | Telefon Laden | 0431 20 36 15 (International: +49 431 203615) |
-| Mobil (alte Website) | 0173 4661549 → [KLÄREN: soll die mit auf die neue Seite?] |
+| Mobil | 0173 466 15 49 (kommt mit auf die neue Seite – bestätigt 12.07.2026) |
 | E-Mail (alte Website) | maierrolandg60@aol.com → [KLÄREN: weiter nutzen oder neue Adresse, z. B. info@grillpartner-maier.de?] |
 | Gegründet | 1968, Familienbetrieb |
 | Slogan | „Frischer geht's nicht." |
 | Öffnungszeiten (Karte 2026/27) | **364 Tage im Jahr, täglich 11:00–21:00 Uhr, warme Küche bis 20:30 Uhr** |
-| Geschlossener Tag | [KLÄREN: welcher eine Tag im Jahr? Vermutlich 24.12.] |
+| Geschlossener Tag | 24.12. (bestätigt 12.07.2026) |
 | Softeis | Maier's Softeis: **März bis September, täglich 12:00–20:00 Uhr** |
 | Außer Haus | Alle Speisen und Getränke auch zum Mitnehmen |
 | Speisekarte | gültig ab 23.03.2026 (siehe `speisekarte.json`) |

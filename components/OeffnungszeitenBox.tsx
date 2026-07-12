@@ -16,7 +16,7 @@ export function OeffnungszeitenBox() {
           <span>
             Täglich {oeffnungszeiten.taeglich} · Warme Küche{" "}
             {oeffnungszeiten.warmeKueche} · {oeffnungszeiten.tageProJahr} Tage
-            im Jahr
+            im Jahr (nur am {oeffnungszeiten.geschlossenAm} zu)
           </span>
         </p>
         <p className="flex items-start gap-2 text-ink-soft">
