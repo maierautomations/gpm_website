@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/Container";
-import { Platzhalter } from "@/components/Platzhalter";
 import { SectionEyebrow } from "@/components/SectionEyebrow";
 import { betrieb } from "@/lib/betrieb";
 import { seitenMeta } from "@/lib/seo";
@@ -51,9 +50,12 @@ export default function Datenschutz() {
             </a>
             <br />
             E-Mail:{" "}
-            <Platzhalter>
-              finale E-Mail-Adresse – gleiche Klärung wie im Impressum
-            </Platzhalter>
+            <a
+              href={`mailto:${betrieb.email}`}
+              className="underline-offset-2 hover:underline"
+            >
+              {betrieb.email}
+            </a>
           </p>
         </section>
 

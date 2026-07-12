@@ -34,6 +34,7 @@ export const betrieb = {
     link: "tel:+491734661549",
   },
 
+  /** Bleibt die AOL-Adresse (entschieden von Dominik, 12.07.2026). */
   email: "maierrolandg60@aol.com",
 
   oeffnungszeiten: {

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/Container";
-import { Platzhalter } from "@/components/Platzhalter";
 import { SectionEyebrow } from "@/components/SectionEyebrow";
 import { betrieb } from "@/lib/betrieb";
 import { seitenMeta } from "@/lib/seo";
@@ -64,10 +63,12 @@ export default function Impressum() {
             </a>
             <br />
             E-Mail:{" "}
-            <Platzhalter>
-              finale E-Mail-Adresse – alte Adresse weiternutzen oder neue
-              einrichten? (PRD §2.1)
-            </Platzhalter>
+            <a
+              href={`mailto:${betrieb.email}`}
+              className="underline-offset-2 hover:underline"
+            >
+              {betrieb.email}
+            </a>
           </p>
         </section>
 
@@ -81,18 +82,6 @@ export default function Impressum() {
             {adresse.strasse}
             <br />
             {adresse.plz} {adresse.ort}
-          </p>
-        </section>
-
-        <section>
-          <h2 className="font-display text-2xl font-bold uppercase tracking-wide">
-            Umsatzsteuer-Identifikationsnummer
-          </h2>
-          <p className="mt-3">
-            <Platzhalter>
-              USt-IdNr. vorhanden? Falls ja hier eintragen, falls nein diesen
-              Abschnitt entfernen.
-            </Platzhalter>
           </p>
         </section>
 

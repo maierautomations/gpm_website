@@ -4,47 +4,51 @@ Anleitung für den Livegang auf **Cloudflare Pages** (Entscheidung Phase 7, PRD 
 Reihenfolge einhalten – Teil B (Website online auf Vorschau-URL) funktioniert
 komplett **ohne** Domain-Zugriff, Teil A kann parallel laufen.
 
-## Ist-Zustand (recherchiert 12.07.2026)
+## Ist-Zustand (Stand 12.07.2026 abends, nach Wix-Login)
 
-- Die Domain ist **aktiv registriert** (DENIC-Status „connect").
-- Nameserver: `ns4/ns5.wixdns.net` – **seit 20.05.2020 bei Wix**. Die Domain hängt
-  also an einem Wix-Konto (mindestens die DNS-Verwaltung, wahrscheinlich auch die
-  Registrierung). Da .de-Domains bei Nichtzahlung schnell gelöscht werden, zahlt
-  sie vermutlich noch jemand – per Abbuchung auffindbar.
-- Die **alte Website ist faktisch offline**: Über HTTP kommt nur eine leere
-  „Welcome to nginx!"-Seite, HTTPS antwortet gar nicht (Zertifikat defekt/fehlt).
-  → Es gibt **nichts, was beim Umzug kaputtgehen kann**. Jeder Tag ohne Umzug
-  schadet eher (Google Business Profile verlinkt auf eine tote Seite).
-- **E-Mail**: MX-Einträge zeigen auf Google (Google Workspace, vermutlich über
-  Wix gebucht). Laut Dominik abgelaufen → alte Adresse ist tot. Lösung: siehe
-  „E-Mail-Lösung" unten.
-- Ein `google-site-verification`-TXT-Eintrag existiert (alte Google-Verifizierung).
+- **Wix-Zugang existiert** (manage.wix.com, Site „Meinewebsite", aktives
+  Premium-Paket). Dort ist die **komplette DNS-Verwaltung** der Domain zugänglich
+  (A, CNAME, TXT, MX frei editierbar) – **nur die Nameserver sind gesperrt**
+  („NS-Einträge können nicht bearbeitet werden").
+- Die Domain ist bei Wix als **„Von Drittanbieter verwaltet"** markiert: Sie ist
+  **NICHT bei Wix registriert**, sondern bei einem noch unbekannten Registrar,
+  und nur per Nameserver mit Wix verbunden. → Teil A unten klärt, wer es ist.
+- Die Domain ist **aktiv registriert** (DENIC-Status „connect"), NS
+  `ns4/ns5.wixdns.net` seit 20.05.2020. Irgendwer bezahlt sie noch.
+- Die **alte Website ist faktisch offline**: Der A-Record zeigt auf `34.89.130.6`
+  (fremder Google-Cloud-Server, liefert nur eine leere „Welcome to nginx!"-Seite,
+  HTTPS defekt). Wix meldet dazu „Deine Domain leitet von Wix weg".
+  → Es gibt **nichts, was beim Umzug kaputtgehen kann.**
+- **E-Mail**: Die Google-Workspace-MX-Einträge sind Überbleibsel eines
+  abgelaufenen Abos – die alte Domain-Adresse ist tot. Entschieden 12.07.2026:
+  Impressum/Kontakt nutzen `maierrolandg60@aol.com` (ist im Code eingetragen).
+- ⚠️ **Bei Wix nichts kündigen oder löschen**, solange die DNS-Zone dort liegt.
 
 ---
 
-## Teil A: Domain-Zugriff klären
+## Teil A: Registrar finden (Wix-Zugang ist schon da)
 
-**1. Registrar herausfinden (2 Minuten):**
+**1. Registrar herausfinden (2 Minuten, wichtigster offener Schritt):**
 https://webwhois.denic.de → `grillpartner-maier.de` eingeben, Captcha lösen.
-Das Feld „Registrar" zeigt, bei welchem Anbieter die Domain liegt.
-Steht dort Wix (o. ä.), läuft alles über ein Wix-Konto.
+Das Feld „Registrar" zeigt, bei welchem Anbieter die Domain wirklich liegt.
 
-**2. Wix-Zugang testen:**
-wix.com → „Anmelden" → „Passwort vergessen?" – nacheinander mit allen in Frage
-kommenden E-Mail-Adressen probieren (deine, Papas, alte Geschäfts-Gmail).
-Kommt bei einer Adresse eine Reset-Mail an, gibt es dort ein Konto.
-Im Wix-Dashboard dann unter **Domains** nachsehen: Ist die Domain dort
-registriert? Bis wann bezahlt?
-⚠️ Hängt das Wix-Konto an der toten `@grillpartner-maier.de`-Adresse, direkt an
-den Wix-Support wenden – mit Inhaber-Nachweis (Gewerbeanmeldung, Ausweis,
-Telefonnummer des Betriebs). Wix hat dafür ein Konto-Wiederherstellungsverfahren.
+**2. In Wix nachsehen:** Bei der Domain (Einstellungen → Domains) auf die drei
+Punkte bzw. das ⓘ neben „Von Drittanbieter verwaltet" klicken – Wix zeigt oft
+an, welchen Registrar es beim Verbinden erkannt hat.
 
-**3. Kontoauszüge prüfen:**
-Geschäfts- und Privatkonten nach wiederkehrenden Abbuchungen durchsuchen
-(Suchbegriffe: „Wix", „Domain", „Hosting"). Die Abbuchung verrät, wer zahlt und
-über welches Konto der Zugang läuft.
+**3. Papas AOL-Postfach durchsuchen** (`maierrolandg60@aol.com`): Suchbegriffe
+„grillpartner-maier.de", „Domain", „Rechnung", „Verlängerung". Registrare
+schicken jährliche Rechnungen/Erinnerungen.
 
-**4. Rettungsanker, falls gar kein Zugang möglich ist – AuthInfo2:**
+**4. Kontoauszüge prüfen:** kleine jährliche Abbuchung (~10–30 €) von Strato,
+IONOS/1&1, united-domains, Telekom o. ä.
+
+**5. Papa fragen: Wer hat die alte WordPress-Seite gebaut?** Gut möglich, dass
+die Agentur/der Webdesigner die Domain damals registriert hat und sie dort
+liegt – dann reicht ein Anruf. (Der tote Server, auf den der A-Record zeigt,
+gehört vermutlich genau dieser Agentur.)
+
+**6. Rettungsanker, falls der Registrar unauffindbar/unerreichbar ist – AuthInfo2:**
 Für .de-Domains gibt es ein offizielles DENIC-Verfahren, das **ohne jeden
 Konto-Zugang** funktioniert:
 1. Bei einem neuen .de-Registrar (z. B. INWX, united-domains, IONOS) einen
@@ -64,28 +68,14 @@ schildern.
 
 ## Teil B: GitHub + Cloudflare Pages einrichten (ohne Domain möglich)
 
-**1. GitHub-Repo anlegen und pushen** (die GitHub-CLI `gh` ist noch nicht
-installiert – einmalig):
-
-```bash
-brew install gh
-gh auth login          # GitHub.com → HTTPS → Login per Browser
-cd ~/gpm_website
-gh repo create maierautomations/gpm-website --private --source=. --remote=origin --push
-```
-
-Alternative ohne CLI: auf github.com ein privates Repo `gpm-website` anlegen, dann:
-
-```bash
-git remote add origin https://github.com/maierautomations/gpm-website.git
-git push -u origin main
-```
+**1. GitHub-Repo — ✅ erledigt (12.07.2026):**
+`https://github.com/maierautomations/gpm_website` (privat), `main` ist gepusht.
 
 **2. Cloudflare-Konto anlegen** (Free-Plan reicht): https://dash.cloudflare.com
 
 **3. Pages-Projekt erstellen:**
 Dashboard → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**
-→ GitHub autorisieren → Repo `gpm-website` wählen. Einstellungen:
+→ GitHub autorisieren → Repo `gpm_website` wählen. Einstellungen:
 
 | Feld | Wert |
 |---|---|
@@ -102,6 +92,14 @@ Dashboard → **Workers & Pages** → **Create** → **Pages** → **Connect to 
 ---
 
 ## Teil C: DNS-Umzug zu Cloudflare (erst wenn Teil A geklärt ist)
+
+> **Plan B, falls der Registrar länger auf sich warten lässt:** Da das Wix-DNS
+> editierbar ist, kann übergangsweise `www.grillpartner-maier.de` live gehen –
+> in Cloudflare Pages `www.grillpartner-maier.de` als Custom Domain hinzufügen
+> (Cloudflare zeigt dann ein CNAME-Ziel an) und im Wix-DNS den bestehenden
+> CNAME `www` von `grillpartner-maier.de` auf dieses Ziel ändern. Die
+> Hauptdomain ohne www bleibt dabei tot (bräuchte den Nameserver-Wechsel) –
+> also nur als Notlösung, nicht als Endzustand.
 
 Reihenfolge so einhalten, dann gibt es keinen Moment, in dem etwas Neues offline
 ist (die alte Seite ist ohnehin schon tot):
@@ -137,22 +135,16 @@ ist (die alte Seite ist ohnehin schon tot):
 
 ---
 
-## E-Mail-Lösung (füllt die letzten Impressums-Platzhalter)
+## E-Mail – ✅ entschieden (12.07.2026)
 
-Die alte Workspace-Adresse ist tot. Günstigster Weg, sobald DNS bei Cloudflare liegt:
+Impressum, Datenschutz, Kontakt, Events und Footer nutzen einheitlich
+`maierrolandg60@aol.com` (zentral in `lib/betrieb.ts`).
 
-- **Cloudflare Email Routing** (kostenlos): Dashboard → Domain →
-  **E-Mail** → **Email Routing** aktivieren → Adresse `info@grillpartner-maier.de`
-  anlegen → Weiterleitung auf ein Gmail-Postfach (z. B. ein neues
-  `grillpartner.maier@gmail.com` oder ein bestehendes). MX-/SPF-Einträge setzt
-  Cloudflare automatisch. Empfangen: sofort. Fürs **Antworten** entweder einfach
-  von der Gmail-Adresse antworten oder in Gmail „Senden als" einrichten.
-- Alternative, falls „richtige" Postfächer gewünscht: Google Workspace neu
-  buchen (~7 €/Nutzer/Monat) – lohnt nur bei echtem Bedarf.
-
-**Danach im Code eintragen** (dann verschwinden 2 der 3 sichtbaren Platzhalter):
-- `app/impressum/page.tsx` (Zeile ~67): E-Mail-Adresse
-- `app/datenschutz/page.tsx` (Zeile ~54): dieselbe Adresse
+Optional für später, sobald DNS bei Cloudflare liegt: **Cloudflare Email
+Routing** (kostenlos) – `info@grillpartner-maier.de` als Weiterleitung auf die
+AOL-Adresse anlegen (Dashboard → Domain → E-Mail → Email Routing; MX-/SPF-Einträge
+setzt Cloudflare automatisch). Dann wirkt die Adresse professioneller, ohne dass
+sich am Postfach etwas ändert – bei Bedarf einfach in `lib/betrieb.ts` tauschen.
 
 ---
 
@@ -198,15 +190,11 @@ Trailing-Slash-URLs → ohne Slash, `www` → Apex, `http` → `https`.
 - [ ] 5–10 aktuelle Fotos hochladen, Attribute pflegen (Parkplatz, Mitnahme, vegetarisch)
 - [ ] Auf neue Bewertungen antworten (kurz, freundlich, Du-Form)
 
-### 4. Letzte Platzhalter schließen (Livegang-Blocker)
+### 4. Letzte Platzhalter schließen — ✅ erledigt (12.07.2026)
 
-Stand 12.07.2026 gibt es noch **3 sichtbare** `[PLATZHALTER]` auf der Website:
-
-| Wo | Was fehlt | Erledigt durch |
-|---|---|---|
-| `app/impressum/page.tsx:67` | E-Mail-Adresse | E-Mail-Lösung oben |
-| `app/datenschutz/page.tsx:54` | E-Mail-Adresse | E-Mail-Lösung oben |
-| `app/impressum/page.tsx:92` | USt-IdNr. vorhanden? | Papa fragen: falls ja eintragen, falls nein Abschnitt löschen |
+Alle sichtbaren `[PLATZHALTER]` sind raus: E-Mail (`maierrolandg60@aol.com`)
+ist in Impressum + Datenschutz eingetragen, der USt-IdNr.-Abschnitt wurde
+entfernt (keine vorhanden).
 
 Nicht blockierend (nur Code-Kommentare, unsichtbar): echtes Logo
 (`components/Header.tsx`, OG-Image in `lib/seo.ts`) und Softeis-Foto

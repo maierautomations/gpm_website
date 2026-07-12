@@ -23,7 +23,7 @@ Relaunch von **grillpartner-maier.de** für den Imbiss **Grill-Partner Maier** (
 | Adresse | Langer Rehm 25, 24149 Kiel (Stadtteil Neumühlen-Dietrichsdorf) |
 | Telefon Laden | 0431 20 36 15 (International: +49 431 203615) |
 | Mobil | 0173 466 15 49 (kommt mit auf die neue Seite – bestätigt 12.07.2026) |
-| E-Mail (alte Website) | maierrolandg60@aol.com → [KLÄREN: weiter nutzen oder neue Adresse, z. B. info@grillpartner-maier.de?] |
+| E-Mail (alte Website) | maierrolandg60@aol.com – bleibt (entschieden von Dominik, 12.07.2026; optional später `info@grillpartner-maier.de` als Weiterleitung via Cloudflare Email Routing) |
 | Gegründet | 1968, Familienbetrieb |
 | Slogan | „Frischer geht's nicht." |
 | Öffnungszeiten (Karte 2026/27) | **364 Tage im Jahr, täglich 11:00–21:00 Uhr, warme Küche bis 20:30 Uhr** |
@@ -364,7 +364,7 @@ Online-Bestellung/Lieferdienst-Anbindung · Reservierung · CMS/Admin-Bereich ·
 
 ## 12. Offene Punkte (Dominik/Roland klären)
 
-1. E-Mail-Adresse für Impressum/Kontakt: AOL behalten oder `info@grillpartner-maier.de` einrichten?
+1. ~~E-Mail-Adresse für Impressum/Kontakt~~ → geklärt 12.07.2026: AOL-Adresse bleibt.
 2. Welcher eine Tag im Jahr ist geschlossen?
 3. Du- oder Sie-Ansprache? (Empfehlung: Du)
 4. Getränkekarte: steht nicht auf dem Scan → Liste besorgen oder Kategorie weglassen?
@@ -374,7 +374,7 @@ Online-Bestellung/Lieferdienst-Anbindung · Reservierung · CMS/Admin-Bereich ·
 8. TikTok-Handle? Zweites Facebook-Profil auflösen?
 9. Fotos: Laden außen/innen, Theke, Team, 5–8 Top-Gerichte, Softeis. (Handy reicht, Tageslicht, ohne Blitz.)
 10. Event-Sparte: typische Leistungen, Kapazitäten, 2–3 Referenzen.
-11. USt-IdNr. vorhanden?
+11. ~~USt-IdNr. vorhanden?~~ → geklärt 12.07.2026: erstmal keine, Abschnitt aus dem Impressum entfernt.
 12. Geo-Koordinaten für JSON-LD aus Google Maps kopieren.
 
 ---
