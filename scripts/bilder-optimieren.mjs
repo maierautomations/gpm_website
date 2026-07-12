@@ -26,6 +26,18 @@ const formate = [
   { ext: "jpg", optionen: { quality: 78, mozjpeg: true } },
 ];
 
+/**
+ * Hero-Budget (PRD §8.3): größte Variante < 200 KB. Das detailreiche
+ * Hero-Bild reißt es mit den Standard-Qualitäten (jpg 1600 = 334 KB),
+ * deshalb hier pro "<ordner>/<basisname>" → Breite → Format eine
+ * niedrigere Qualität (gemessen: q50 ≈ 195/199 KB).
+ */
+const QUALITAET_OVERRIDES = {
+  "essen/schwenkgrill-voll": {
+    1600: { jpg: 50, webp: 50 },
+  },
+};
+
 async function existiert(datei) {
   try {
     await stat(datei);
@@ -51,10 +63,16 @@ async function optimiereBild(quellDatei, zielOrdner, basisName) {
       );
       if (!FORCE && (await existiert(zielDatei))) continue;
 
+      const schluessel = `${path.basename(zielOrdner)}/${basisName}`;
+      const quality =
+        QUALITAET_OVERRIDES[schluessel]?.[breite]?.[format.ext] ??
+        format.optionen.quality;
+      const optionen = { ...format.optionen, quality };
+
       const pipeline = original.clone().resize({ width: breite });
-      if (format.ext === "avif") pipeline.avif(format.optionen);
-      if (format.ext === "webp") pipeline.webp(format.optionen);
-      if (format.ext === "jpg") pipeline.jpeg(format.optionen);
+      if (format.ext === "avif") pipeline.avif(optionen);
+      if (format.ext === "webp") pipeline.webp(optionen);
+      if (format.ext === "jpg") pipeline.jpeg(optionen);
       await pipeline.toFile(zielDatei);
       erzeugt++;
     }
