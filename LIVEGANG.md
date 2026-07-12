@@ -26,43 +26,42 @@ komplett **ohne** Domain-Zugriff, Teil A kann parallel laufen.
 
 ---
 
-## Teil A: Registrar finden (Wix-Zugang ist schon da)
+## Teil A: Domain-Kontrolle zurückholen
 
-**1. Registrar herausfinden (2 Minuten, wichtigster offener Schritt):**
-https://webwhois.denic.de → `grillpartner-maier.de` eingeben, Captcha lösen.
-Das Feld „Registrar" zeigt, bei welchem Anbieter die Domain wirklich liegt.
+**DENIC-Webwhois-Ergebnis (12.07.2026):**
+- **Domaininhaber: Roland Maier, Langer Rehm 25, 24149 Kiel, E-Mail
+  `maierrolandg60@aol.com`** → Papa ist der eingetragene Eigentümer, mit
+  Adresse und E-Mail, auf die ihr Zugriff habt. Niemand kann euch die Domain
+  streitig machen; jeder Nachweis-Weg steht offen.
+- Verwaltendes DENIC-Mitglied: **InterNetX GmbH, Regensburg**
+  (`info@internetx.com`, +49 941 59559 482). InterNetX ist ein
+  **Großhandels-Registrar ohne Endkundengeschäft** – der eigentliche Vertrag
+  läuft über einen Wiederverkäufer (sehr wahrscheinlich die alte
+  Webagentur/der alte Hoster, dem auch der tote Server gehört).
 
-**2. In Wix nachsehen:** Bei der Domain (Einstellungen → Domains) auf die drei
-Punkte bzw. das ⓘ neben „Von Drittanbieter verwaltet" klicken – Wix zeigt oft
-an, welchen Registrar es beim Verbinden erkannt hat.
+**Zwei Wege, parallel starten:**
 
-**3. Papas AOL-Postfach durchsuchen** (`maierrolandg60@aol.com`): Suchbegriffe
-„grillpartner-maier.de", „Domain", „Rechnung", „Verlängerung". Registrare
-schicken jährliche Rechnungen/Erinnerungen.
+**Weg 1 – Wiederverkäufer finden (schnell, wenn er auffindbar ist):**
+1. Papas AOL-Postfach durchsuchen: „InterNetX", „grillpartner-maier",
+   „Domain", „Rechnung", „Verlängerung". Irgendwer hat Rechnungen geschickt.
+2. Papa fragen, wer die alte WordPress-Seite gebaut hat → dort anrufen und
+   um eines von beidem bitten: **Nameserver auf Cloudflare umstellen** oder
+   **AuthInfo-Code herausgeben**.
+3. Optional: Von der AOL-Adresse (= Inhaber-Adresse) an `info@internetx.com`
+   schreiben, Domain nennen und fragen, welcher Reseller sie verwaltet.
 
-**4. Kontoauszüge prüfen:** kleine jährliche Abbuchung (~10–30 €) von Strato,
-IONOS/1&1, united-domains, Telekom o. ä.
+**Weg 2 – Transfer per AuthInfo2 (sicher, dauert ~1 Woche, braucht niemanden):**
+1. Konto bei einem deutschen Registrar mit Endkundengeschäft anlegen –
+   Empfehlung: **INWX** (inwx.de, .de ≈ 5–10 €/Jahr) oder united-domains.
+2. Transfer für `grillpartner-maier.de` beauftragen, Option „AuthInfo2 /
+   kein AuthInfo-Code vorhanden" wählen.
+3. DENIC schickt den Code **per Brief an Papa** (Langer Rehm 25 – die
+   Inhaber-Adresse stimmt laut Whois!).
+4. Code eingeben → Transfer läuft durch → im neuen Registrar-Konto die
+   **Nameserver auf Cloudflare** stellen. Fertig.
 
-**5. Papa fragen: Wer hat die alte WordPress-Seite gebaut?** Gut möglich, dass
-die Agentur/der Webdesigner die Domain damals registriert hat und sie dort
-liegt – dann reicht ein Anruf. (Der tote Server, auf den der A-Record zeigt,
-gehört vermutlich genau dieser Agentur.)
-
-**6. Rettungsanker, falls der Registrar unauffindbar/unerreichbar ist – AuthInfo2:**
-Für .de-Domains gibt es ein offizielles DENIC-Verfahren, das **ohne jeden
-Konto-Zugang** funktioniert:
-1. Bei einem neuen .de-Registrar (z. B. INWX, united-domains, IONOS) einen
-   Domain-Transfer beauftragen und angeben, dass kein AuthInfo-Code vorliegt.
-2. Der neue Registrar beantragt einen **AuthInfo2**-Code direkt bei DENIC.
-3. DENIC schickt den Code **per Brief an den eingetragenen Domaininhaber**
-   (vermutlich Papa / die Imbiss-Adresse in der Wischhofstraße).
-4. Mit dem Code aus dem Brief den Transfer abschließen → volle Kontrolle zurück.
-Voraussetzung: Der eingetragene Inhaber ist erreichbar (Brief). Wer eingetragen
-ist, weiß DENIC – im Zweifel dort anrufen (069 27235-0) und das Verfahren
-schildern.
-
-> Egal welcher Weg: Am Ende brauchst du die Möglichkeit, die **Nameserver der
-> Domain zu ändern**. Mehr nicht – die Domain muss nicht zwingend umziehen.
+> Ziel in beiden Fällen: die **Nameserver auf Cloudflare umstellen** können.
+> Weg 2 immer starten, wenn Weg 1 nicht binnen 1–2 Tagen zum Erfolg führt.
 
 ---
 
