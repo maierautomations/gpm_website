@@ -2,7 +2,7 @@
   "meta": {
     "gueltigAb": "2026-03-23",
     "quelle": "Transkription der gedruckten Speisekarte 2026/2027 (Scans in assets/originale/scans/)",
-    "pruefHinweis": "Am 12.07.2026 komplett gegen die Scans abgeglichen (alle Kategorien, Namen, Preise, Badges). Keine offenen Prüf-Positionen.",
+    "pruefHinweis": "Am 12.07.2026 komplett gegen die Scans abgeglichen (alle Kategorien, Namen, Preise, Badges). Keine offenen Prüf-Positionen. Warmgetränke und Softeis am 12.07.2026 aus den Scans in assets/originale/getränke/ übernommen; Slush-Preise lagen nicht vor.",
     "allergenHinweis": "Bei Fragen zu Allergenen und Zusatzstoffen sprich uns einfach an.",
     "mitnahmeHinweis": "Alle Speisen und Getränke auch zum Mitnehmen.",
     "preisHinweis": "Alle Preise inkl. MwSt. Änderungen und Irrtümer vorbehalten."
@@ -396,6 +396,38 @@
         { "name": "Kermit", "beschreibung": "3 Chicken-Dinosaurier mit Smiley Pommes", "preis": 5.9 },
         { "name": "Spongebob", "beschreibung": "Hamburger mit Smiley Pommes", "preis": 5.9 },
         { "name": "Micky Mouse", "beschreibung": "3 Mini-Würstchen mit Smiley Pommes", "preis": 5.9 }
+      ]
+    },
+    {
+      "id": "warmgetraenke",
+      "name": "Warmgetränke",
+      "items": [
+        { "name": "Becher Kaffee", "preis": 2.6 },
+        { "name": "Cafe Crema", "preis": 3.0 },
+        { "name": "Latte Macchiato", "preis": 3.5 },
+        { "name": "Cappuccino", "preis": 3.0 },
+        { "name": "Becher Tee", "preis": 2.5 },
+        { "name": "Becher warmer Kakao", "preis": 2.5 }
+      ]
+    },
+    {
+      "id": "softeis",
+      "name": "Maier's Softeis",
+      "beschreibung": "Alle Streusel kostenlos: Krokant, Schokolade, bunter Zucker, Lakritze",
+      "hinweis": "Saison: März bis September – täglich 12:00–20:00 Uhr",
+      "items": [
+        {
+          "name": "Softeis",
+          "varianten": [
+            { "name": "Kleine Tüte oder Becher", "preis": 2.5 },
+            { "name": "Mittlere Tüte oder Becher", "preis": 3.5 },
+            { "name": "Große Tüte oder Becher", "preis": 4.5 }
+          ]
+        },
+        { "name": "Erdbeerbecher", "beschreibung": "Mit frischen Erdbeeren und Erdbeersoße", "preis": 5.5 },
+        { "name": "Früchtebecher", "beschreibung": "Mit gemischten Früchten und Soße nach Wahl", "preis": 5.5 },
+        { "name": "Walnussbecher", "beschreibung": "Mit knackigen Walnüssen und gesalzener Karamell-Soße", "preis": 5.5 },
+        { "name": "Krümelmonster-Becher", "beschreibung": "Mit Cookies und Schokoladensoße", "preis": 5.5 }
       ]
     }
   ]

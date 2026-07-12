@@ -65,10 +65,9 @@ export type Speisekarte = {
 
 export const speisekarte: Speisekarte = speisekarteJson;
 
-/** Preisformat der Seite: deutsches Komma + Eurozeichen, z. B. "5,90 €". */
-export function formatPreis(preis: number): string {
-  return `${preis.toFixed(2).replace(".", ",")} €`;
-}
+// Preisformat lebt in lib/format.ts (Client-Bundles ohne JSON-Ballast) –
+// hier re-exportiert, damit bestehende Importe weiter funktionieren.
+export { formatPreis } from "@/lib/format";
 
 /** "Gültig ab 23.03.2026" – aus dem ISO-Datum in meta.gueltigAb. */
 export function formatGueltigAb(isoDatum: string): string {

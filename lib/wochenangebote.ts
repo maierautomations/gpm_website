@@ -1,85 +1,58 @@
+import wochenangeboteJson from "@/content/wochenangebote.json";
 import { betrieb } from "@/lib/betrieb";
 
 /**
- * Wochenangebote: 8 Themenwochen im festen Zyklus (1 → 2 → … → 8 → 1),
- * Wechsel jeden Montag, gültig Montag–Sonntag (Fakten von Dominik,
- * 12.07.2026). Einzelne Angebotsartikel/-preise gibt es hier bewusst
- * nicht – die Rabattdaten existieren noch nicht.
+ * Typen + Loader für content/wochenangebote.json – die EINZIGE Quelle
+ * für Themenwochen, Angebote und Angebotspreise (Plakat-Scans in
+ * assets/originale/wochenangebote/). Nichts hardcoden, nichts runden.
+ *
+ * 8 Themenwochen im festen Zyklus (1 → 2 → … → 8 → 1), Wechsel jeden
+ * Montag, gültig Montag–Sonntag. Reihenfolge und Zuordnung sind gegen
+ * den gedruckten Jahresplaner 2026 verifiziert (assets/originale/kalender/).
  *
  * Alle Datumsrechnung läuft zur Build-Zeit in UTC-Millisekunden:
  * UTC kennt keine Sommerzeit, eine Woche ist damit exakt 7 Tage.
  */
 
-export type WochenThema = {
-  /** Feste Position im 8er-Zyklus (1–8). */
-  nr: number;
-  /** Anker-Ziel: Kalenderzeile verlinkt auf die Themen-Karte. */
-  id: string;
+export type Angebot = {
   name: string;
-  /** Beispiel-Inhalte laut Dominik – keine erfundenen Gerichte ergänzen. */
-  beispiele: string;
+  beschreibung?: string;
+  /** Angebotspreis vom Plakat – exakt, nie runden. */
+  preis: number;
+  vegetarisch?: boolean;
+  scharf?: boolean;
 };
 
-export const wochenThemen: readonly WochenThema[] = [
-  {
-    nr: 1,
-    id: "burger-woche",
-    name: "Burger Woche",
-    beispiele: "Unsere Burger im Angebot – und z. B. der Riesen Hot Dog.",
-  },
-  {
-    nr: 2,
-    id: "tuerkische-woche",
-    name: "Türkische Woche",
-    beispiele: "Döner, Lahmacun, Dürüm und mehr.",
-  },
-  {
-    nr: 3,
-    id: "boxen-woche",
-    name: "Boxen Woche",
-    beispiele: "Unsere Boxen – in normal und XXL.",
-  },
-  {
-    nr: 4,
-    id: "schweine-woche",
-    name: "Schweine Woche",
-    beispiele: "Schnitzel und z. B. Schaschlik mit Pommes.",
-  },
-  {
-    nr: 5,
-    id: "fleischteller-woche",
-    name: "Fleischteller Woche",
-    beispiele: "Z. B. Balkanteller und Kombiteller.",
-  },
-  {
-    nr: 6,
-    id: "wurst-woche",
-    name: "Wurst Woche",
-    beispiele: "Wurstgerichte und Kombi-Teller.",
-  },
-  {
-    nr: 7,
-    id: "croque-woche",
-    name: "Croque Woche",
-    beispiele: "Croques und Kombi-Angebote.",
-  },
-  {
-    nr: 8,
-    id: "haehnchen-woche",
-    name: "Hähnchen Woche",
-    beispiele: "Nuggets und Hähnchen mit Beilagen.",
-  },
-] as const;
+export type WahlGruppe = {
+  titel: string;
+  optionen: string[];
+};
+
+export type WochenThema = {
+  /** Feste Position im 8er-Zyklus (1–8) laut Jahresplaner. */
+  nr: number;
+  /** Anker-Ziel: Kalenderzeile verlinkt auf den Themen-Block. */
+  id: string;
+  name: string;
+  /** Ein-Zeiler für Karten und die „Diese Woche“-Box. */
+  kurz: string;
+  /** Gilt-für-alles-Zeile vom Plakat (z. B. „Alle Menüs mit Pommes …“). */
+  hinweis?: string;
+  /** Gratis-Beigabe der Woche („Zu jedem Menü gibt's …“). */
+  bonus?: string;
+  angebote: Angebot[];
+  wahl?: WahlGruppe[];
+};
+
+export const wochenThemen: WochenThema[] = wochenangeboteJson.themen;
 
 /**
- * [PLATZHALTER: Zyklus-Anker – die EINZIGE Stelle, die Dominik anpassen
- * muss. An diesem Montag (muss ein Montag sein!) läuft das Thema mit
- * ANKER_THEMA_NR. Stimmt der Anker, ergeben sich alle Wochen von selbst.]
+ * Zyklus-Anker, verifiziert gegen den Jahresplaner 2026: KW 1
+ * (Montag 29.12.2025) ist Burger Woche (Nr. 1). Stichproben: KW 28
+ * Schweine, KW 29 Türkisch, KW 41 Burger, KW 53 Türkisch – alle passen.
  */
-export const ANKER_MONTAG = "2026-07-13";
+export const ANKER_MONTAG = "2025-12-29";
 export const ANKER_THEMA_NR = 1;
-/** Auf true setzen, sobald Dominik den Anker bestätigt hat. */
-export const ANKER_BESTAETIGT = false;
 
 /** Kalenderjahr der Jahresübersicht – für 2027 nur diese Zeile ändern. */
 export const KALENDER_JAHR = 2026;
@@ -122,8 +95,8 @@ if (new Date(utcMs(ANKER_MONTAG)).getUTCDay() !== 1) {
 if (wochenThemen.length !== 8) {
   throw new Error("Der Zyklus braucht genau 8 Themenwochen.");
 }
-if (ANKER_THEMA_NR < 1 || ANKER_THEMA_NR > 8) {
-  throw new Error(`ANKER_THEMA_NR muss 1–8 sein, ist ${ANKER_THEMA_NR}.`);
+if (wochenThemen.some((t, i) => t.nr !== i + 1)) {
+  throw new Error("wochenangebote.json: Themen müssen nach nr 1–8 sortiert sein.");
 }
 
 /**
@@ -147,7 +120,8 @@ export type KalenderWoche = {
   zeitraum: string;
   /** 1–12: Monat des Donnerstags der Woche (ISO-Regel) – für die Gruppierung. */
   monat: number;
-  thema: WochenThema;
+  /** Referenz auf wochenThemen (schlank halten: 53 Wochen × volle Angebote wären Ballast). */
+  themaNr: number;
   hinweis?: string;
 };
 
@@ -173,7 +147,7 @@ export function kalenderWochen(): KalenderWoche[] {
       sonntagIso: isoAusUtc(sonntagMs),
       zeitraum: `${formatKurz(montagMs)} – ${formatKurz(sonntagMs)}`,
       monat: new Date(donnerstagMs).getUTCMonth() + 1,
-      thema: themaFuerMontag(montagIso),
+      themaNr: themaFuerMontag(montagIso).nr,
       ...(montagMs <= geschlossenMs && geschlossenMs <= sonntagMs
         ? {
             hinweis: `Am ${betrieb.oeffnungszeiten.geschlossenAm} haben wir zu.`,

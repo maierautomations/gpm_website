@@ -1,0 +1,240 @@
+{
+  "meta": {
+    "quelle": "Angebots-Plakate (assets/originale/wochenangebote/) und Angebots- und Jahresplaner 2026 (assets/originale/kalender/)",
+    "stand": "2026-07-12",
+    "hinweis": "Reihenfolge der Themen und Wochen-Zuordnung exakt nach dem gedruckten Jahresplaner 2026. Preise exakt von den Plakaten übernommen – nie runden oder erfinden."
+  },
+  "themen": [
+    {
+      "nr": 1,
+      "id": "burger-woche",
+      "name": "Burger Woche",
+      "kurz": "Drei XL-Burger-Menüs mit Pommes oder Gitterpommes.",
+      "hinweis": "Alle Menüs mit Pommes oder Gitterpommes, inklusive 1× Ketchup, Mayo oder Joppie-Soße.",
+      "bonus": "Gratis zu jedem Burger-Menü: 1× rote Grütze mit Vanillesoße.",
+      "angebote": [
+        {
+          "name": "Burger „Meister“ XL-Menü",
+          "beschreibung": "Burger XL mit 2 Patties, krossem Bacon, Eisbergsalat, Tomate, Gurke, Mayo und Spiegelei",
+          "preis": 13.9
+        },
+        {
+          "name": "Samuray-Burger XL-Menü",
+          "beschreibung": "Burger XL mit 2 Patties, Eisbergsalat, Tomate, frischen Zwiebeln, feuriger Samuray-Soße, Curry-Ketchup und Chiliflocken",
+          "preis": 13.9,
+          "scharf": true
+        },
+        {
+          "name": "Chickenburger XL-Huhn-Menü",
+          "beschreibung": "Hähnchenfilet in krosser Panade, knackiger Eisbergsalat, Tomate, Gurke und Mayonnaise",
+          "preis": 13.9
+        }
+      ]
+    },
+    {
+      "nr": 2,
+      "id": "fleischteller-woche",
+      "name": "Fleischteller Woche",
+      "kurz": "Fleischteller-Menüs von Alanya bis Balkan.",
+      "bonus": "Zu jedem Fleischteller gibt's ein Milchgetränk (Banane, Kakao, Erdbeer oder Vanille).",
+      "angebote": [
+        {
+          "name": "Fleischteller „Alanya“-Menü",
+          "beschreibung": "Mit Dönerfleisch, Pommes, Salat und Soße",
+          "preis": 13.9
+        },
+        {
+          "name": "Fleischteller „Rhodos“-Menü",
+          "beschreibung": "Mit Gyrosfleisch, Pommes, Salat und Soße",
+          "preis": 14.9
+        },
+        {
+          "name": "Balkanteller-Menü",
+          "beschreibung": "Mit 10 Cevapcici, Pommes, knackigem Salat und 2 Dips nach Wahl",
+          "preis": 12.9
+        },
+        {
+          "name": "Kombiteller",
+          "beschreibung": "4 Nuggets, 4 Cevapcici, 4 Wings – mit Pommes, knackigem Salat und 2 Dips nach Wahl",
+          "preis": 12.9
+        }
+      ]
+    },
+    {
+      "nr": 3,
+      "id": "gockel-woche",
+      "name": "Gockel Woche",
+      "kurz": "Halbes Hähnchen und Nugget-Menüs mit Beilage nach Wahl.",
+      "bonus": "Zu jedem Menü gibt's 1× Joghurt.",
+      "angebote": [
+        {
+          "name": "Gockel-Menü",
+          "beschreibung": "Halbes Hähnchen mit Beilage nach Wahl, inkl. Mayo, Ketchup oder Joppie-Soße",
+          "preis": 10.9
+        },
+        {
+          "name": "Nugget-Menü L",
+          "beschreibung": "9 Nuggets mit Beilage nach Wahl, inkl. 2 Dips",
+          "preis": 12.5
+        },
+        {
+          "name": "Nugget-Menü XL",
+          "beschreibung": "15 Nuggets mit Beilage nach Wahl, inkl. 2 Dips",
+          "preis": 14.5
+        }
+      ],
+      "wahl": [
+        {
+          "titel": "Wähl deine Beilage",
+          "optionen": ["Pommes", "Wedges", "Kroketten", "Kartoffel-Salat", "Nudel-Salat"]
+        }
+      ]
+    },
+    {
+      "nr": 4,
+      "id": "schweine-woche",
+      "name": "Schweine Woche",
+      "kurz": "Schaschlik- und Schnitzel-Menüs mit Beilage nach Wahl.",
+      "bonus": "Gratis zu jedem Angebots-Menü: 1× rote Grütze mit Vanillesoße.",
+      "angebote": [
+        {
+          "name": "Maier's Schaschlik-Menü",
+          "beschreibung": "Mit Beilage nach Wahl, inkl. Ketchup, Mayo oder Joppie-Soße",
+          "preis": 11.9
+        },
+        {
+          "name": "Maier's Schnitzel-Menü",
+          "beschreibung": "Schnitzel nach Wahl mit Beilage, inkl. Ketchup, Mayo oder Joppie-Soße",
+          "preis": 13.9
+        }
+      ],
+      "wahl": [
+        {
+          "titel": "Wähl dein Schnitzel",
+          "optionen": ["Schnitzel „Wiener Art“", "Jäger-Schnitzel", "Samuray-Schnitzel", "Hawaii-Schnitzel"]
+        },
+        {
+          "titel": "Wähl deine Beilage",
+          "optionen": ["Pommes", "Wedges", "Kroketten", "Kartoffel-Salat", "Nudel-Salat"]
+        }
+      ]
+    },
+    {
+      "nr": 5,
+      "id": "tuerkische-woche",
+      "name": "Türkische Woche",
+      "kurz": "Döner-, Dürüm- und Döner-Burger-Menü – jeweils mit Pommes und Ayran.",
+      "angebote": [
+        {
+          "name": "Döner-Menü",
+          "beschreibung": "1 Döner mit oder ohne Käse, Pommes mit Ketchup oder Mayonnaise und ein Becher Ayran",
+          "preis": 10.9
+        },
+        {
+          "name": "Dürüm-Menü",
+          "beschreibung": "1 Dürüm mit oder ohne Käse, Pommes mit Ketchup oder Mayonnaise und ein Becher Ayran",
+          "preis": 12.9
+        },
+        {
+          "name": "Döner-Burger-Menü",
+          "beschreibung": "1 Döner-Burger mit oder ohne Käse, Pommes mit Ketchup oder Mayonnaise und ein Becher Ayran",
+          "preis": 11.9
+        }
+      ]
+    },
+    {
+      "nr": 6,
+      "id": "croque-woche",
+      "name": "Croque Woche",
+      "kurz": "Alle Croques überbacken – mit Milchgetränk und Salat obendrauf.",
+      "hinweis": "Alle Croques mit knackigem Eisbergsalat, Tomaten, Gurken, Zwiebeln und Käse überbacken – inklusive einer Soße von der Dip-Liste.",
+      "bonus": "Zu jedem Croque gibt's 1× Milchgetränk (Banane, Kakao, Erdbeer oder Vanille) und 1× gemischter Salat.",
+      "angebote": [
+        {
+          "name": "„Langer Rehm“ (mit Schinken)",
+          "preis": 11.9
+        },
+        {
+          "name": "„Langer Rehm“ (mit Schinken und Ananas)",
+          "preis": 12.9
+        },
+        {
+          "name": "„Helenenstraße“ (mit Salami)",
+          "preis": 11.9
+        },
+        {
+          "name": "„Hertzstraße“ (mit Sucuk Wurst)",
+          "preis": 11.9
+        },
+        {
+          "name": "„Tiefe Allee“ (mit Thunfisch)",
+          "preis": 12.9
+        },
+        {
+          "name": "„Strohredder“ (mit Gyros)",
+          "preis": 12.9
+        },
+        {
+          "name": "„Hermannstraße“ (mit Dönerfleisch)",
+          "preis": 12.9
+        },
+        {
+          "name": "„Ivensring“ (mit Feta oder Falafel)",
+          "preis": 10.9,
+          "vegetarisch": true
+        }
+      ]
+    },
+    {
+      "nr": 7,
+      "id": "wurst-woche",
+      "name": "Wurst Woche",
+      "kurz": "Currywurst, Krakauer und Bratwurst als Menü mit Beilage.",
+      "bonus": "Zu jedem Menü gibt's 1× Joghurt.",
+      "angebote": [
+        {
+          "name": "Maier's Currywurst-Menü",
+          "beschreibung": "Mit einer Beilage nach Wahl und einem Joghurt",
+          "preis": 10.9
+        },
+        {
+          "name": "Maier's Krakauer-Menü",
+          "beschreibung": "Mit einer Beilage nach Wahl und einem Joghurt",
+          "preis": 11.5
+        },
+        {
+          "name": "Maier's Bratwurst-Menü",
+          "beschreibung": "Mit einer Beilage nach Wahl und einem Joghurt",
+          "preis": 10.9
+        }
+      ],
+      "wahl": [
+        {
+          "titel": "Beilagen nach Wahl",
+          "optionen": ["Pommes", "Kroketten", "Potato Wedges", "Nudel- oder Kartoffelsalat", "Ketchup, Mayonnaise oder Joppie-Soße"]
+        }
+      ]
+    },
+    {
+      "nr": 8,
+      "id": "boxen-woche",
+      "name": "Boxen Woche",
+      "kurz": "XXL-Box für 7 Euro – fünf Sorten zur Wahl.",
+      "hinweis": "Jede Box mit Pommes oder Salat, Soßen nach Dip-Liste.",
+      "bonus": "Zu jeder Box gibt's 1× Ayran nach Wahl.",
+      "angebote": [
+        {
+          "name": "XXL-Box",
+          "beschreibung": "Mit Pommes oder Salat",
+          "preis": 7.0
+        }
+      ],
+      "wahl": [
+        {
+          "titel": "Wähl deinen Favoriten",
+          "optionen": ["Döner-Box", "Gyros-Box", "Curry-Box", "Nugget-Box", "Griechen-Box (mit Cevapcici)"]
+        }
+      ]
+    }
+  ]
+}

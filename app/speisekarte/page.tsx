@@ -18,7 +18,7 @@ import { seitenMeta } from "@/lib/seo";
 export const metadata: Metadata = seitenMeta({
   titel: "Speisekarte – Grill-Partner Maier Kiel",
   beschreibung:
-    "Die komplette Karte mit Preisen: Currywurst, Döner, Gyros, Schnitzel, Burger, Croques & Kindermenü. Täglich 11–21 Uhr in Kiel-Dietrichsdorf.",
+    "Die komplette Karte mit Preisen: Currywurst, Döner, Gyros, Schnitzel, Burger, Croques & Kindermenü – dazu Warmgetränke und Maier's Softeis. Täglich 11–21 Uhr in Kiel-Dietrichsdorf.",
   pfad: "/speisekarte",
 });
 
