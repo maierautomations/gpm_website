@@ -5,6 +5,7 @@ import { Button } from "@/components/Button";
 import { Container } from "@/components/Container";
 import { KaroKante } from "@/components/KaroKante";
 import { OeffnungszeitenBox } from "@/components/OeffnungszeitenBox";
+import { Platzhalter } from "@/components/Platzhalter";
 import { SectionEyebrow } from "@/components/SectionEyebrow";
 import { StickyCallBar } from "@/components/StickyCallBar";
 import {
@@ -30,7 +31,12 @@ const heroBadges = [
 const warumMaier = [
   {
     titel: "Seit 1968",
-    text: "Ein Familienbetrieb, drei [PLATZHALTER: Anzahl] Generationen Erfahrung am Grill.",
+    text: (
+      <>
+        Ein Familienbetrieb, drei <Platzhalter>Anzahl</Platzhalter>{" "}
+        Generationen Erfahrung am Grill.
+      </>
+    ),
     Icon: SternIcon,
   },
   {
@@ -169,8 +175,10 @@ export default function Startseite() {
           Unsere Gäste loben bei Google vor allem: die Currywurst, die frischen
           Pommes – und dass es bei uns immer sauber ist.
         </p>
-        <p className="mt-2 max-w-2xl text-sm text-ink-mute">
-          [PLATZHALTER: 1–2 echte Zitate, wenn Dominik welche auswählt]
+        <p className="mt-2 max-w-2xl text-sm">
+          <Platzhalter>
+            1–2 echte Zitate, wenn Dominik welche auswählt
+          </Platzhalter>
         </p>
         <div className="mt-5">
           <Button href={betrieb.bewertungenUrl} variante="sekundaer" extern>
