@@ -9,6 +9,7 @@ export const dynamic = "force-static";
 const seiten = [
   "/",
   "/speisekarte",
+  "/angebote",
   "/ueber-uns",
   "/events",
   "/kontakt",

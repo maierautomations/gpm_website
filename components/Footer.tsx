@@ -86,6 +86,14 @@ export function Footer() {
               </li>
               <li>
                 <Link
+                  href="/angebote"
+                  className="inline-block py-1.5 underline-offset-2 hover:underline"
+                >
+                  Angebote
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/ueber-uns"
                   className="inline-block py-1.5 underline-offset-2 hover:underline"
                 >

@@ -15,6 +15,7 @@ import { betrieb } from "@/lib/betrieb";
 
 const navPunkte = [
   { href: "/speisekarte", label: "Speisekarte" },
+  { href: "/angebote", label: "Angebote" },
   { href: "/ueber-uns", label: "Über uns" },
   { href: "/events", label: "Events" },
   { href: "/kontakt", label: "Kontakt" },

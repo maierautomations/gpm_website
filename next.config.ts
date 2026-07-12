@@ -24,7 +24,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/unser-hauptstandort/angebotskalender/",
-        destination: "/speisekarte",
+        destination: "/angebote",
         permanent: true,
       },
       {
