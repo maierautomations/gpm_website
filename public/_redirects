@@ -1,0 +1,11 @@
+/unser-hauptstandort/delizioso-menu/ /speisekarte 301
+/unser-hauptstandort/delizioso-menu /speisekarte 301
+/unser-hauptstandort/angebotskalender/ /angebote 301
+/unser-hauptstandort/angebotskalender /angebote 301
+/seite-unter-bearbeitung/ / 301
+/seite-unter-bearbeitung / 301
+/kontakt/ /kontakt 301
+/impressum/ /impressum 301
+/unser-hauptstandort/ / 301
+/unser-hauptstandort / 301
+/unser-hauptstandort/* / 301

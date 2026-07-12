@@ -294,12 +294,12 @@ scripts/bilder-optimieren.mjs
 
 Semantisches HTML, sichtbarer Fokus-Stil (roter Ring auf Cream), Kontrast min. AA (Maier-Rot auf Cream ≈ 5,5:1 → ok für Text), Touch-Ziele ≥ 44 px, `prefers-reduced-motion` respektiert, Skip-Link, alt-Texte für alle Fotos.
 
-### 8.6 Redirects (301, in `next.config.ts`)
+### 8.6 Redirects (301, produktiv via `public/_redirects`, Spiegel in `next.config.ts`)
 
 | Alt | Neu |
 |---|---|
 | `/unser-hauptstandort/delizioso-menu/` | `/speisekarte` |
-| `/unser-hauptstandort/angebotskalender/` | `/speisekarte` |
+| `/unser-hauptstandort/angebotskalender/` | `/angebote` |
 | `/unser-hauptstandort/:rest*` | `/` |
 | `/seite-unter-bearbeitung/` | `/` |
 | `/kontakt/` | `/kontakt` |
@@ -312,7 +312,7 @@ Semantisches HTML, sichtbarer Fokus-Stil (roter Ring auf Cream), Kontrast min. A
 - Domain **grillpartner-maier.de existiert bereits** (aktuell WordPress-Hosting). [KLÄREN: Wo ist die Domain registriert / wer hat Zugang? Alter Hoster kündbar?]
 - Option A: **Vercel** – bequemster Weg für Next.js. Achtung: Hobby-Plan ist offiziell nur für nicht-kommerzielle Nutzung → für die Firmenseite fair: Pro-Plan (~20 $/Monat).
 - Option B (kostenlos & sauber): statischer Export (`output: 'export'`) + **Cloudflare Pages** (kommerzielle Nutzung erlaubt).
-- Entscheidung fällt in Phase 7. Bis dahin: Code strikt export-kompatibel halten (deshalb §8.1/§8.3). Hinweis: Bei Option B werden die 301-Redirects über eine `_redirects`-Datei statt `next.config.ts` gelöst – in Phase 7 umsetzen.
+- **Entscheidung (Phase 7, 12.07.2026): Option B – Cloudflare Pages.** Redirects liegen in `public/_redirects`, Deploy via privatem GitHub-Repo. Domain-Umzug und Livegang-Schritte: siehe `LIVEGANG.md`. Recherche-Stand 12.07.2026: Nameserver liegen seit 05/2020 bei Wix, die alte Website ist faktisch offline (nginx-Leerseite, HTTPS defekt), Registrar-Zugang wird gerade geklärt.
 
 ---
 

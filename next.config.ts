@@ -11,10 +11,10 @@ const nextConfig: NextConfig = {
     unoptimized: true,
   },
   // 301-Redirects der alten WordPress-URLs (PRD §8.6).
-  // ACHTUNG: Bei `output: 'export'` greifen sie nicht automatisch – sie
-  // wirken nur, wenn in Phase 7 auf Vercel (ohne Export) gehostet wird.
-  // Bei Option B (Cloudflare Pages) stattdessen als `_redirects`-Datei
-  // umsetzen (PRD §8.7); die Liste hier ist dann die Vorlage.
+  // Hosting-Entscheidung (Phase 7): Cloudflare Pages. Produktiv gilt
+  // deshalb `public/_redirects` – bei `output: 'export'` greift diese
+  // Liste nicht. Sie bleibt als Spiegel für `next dev`; Änderungen immer
+  // in beiden Dateien nachziehen.
   async redirects() {
     return [
       {

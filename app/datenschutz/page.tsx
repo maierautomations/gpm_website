@@ -77,14 +77,15 @@ export default function Datenschutz() {
             Hosting und Server-Logfiles
           </h2>
           <p className="mt-3">
-            Die Website wird gehostet bei{" "}
-            <Platzhalter>
-              Hosting-Anbieter nach der Entscheidung aus PRD §8.7 eintragen
-              (Vercel oder Cloudflare Pages) – inkl. Anschrift, Hinweis auf
-              Auftragsverarbeitungsvertrag (Art. 28 DSGVO) und ggf.
-              Drittlandtransfer (Art. 44 ff. DSGVO, EU-Standardvertragsklauseln)
-            </Platzhalter>
-            .
+            Die Website wird gehostet bei Cloudflare, Inc., 101 Townsend
+            St., San Francisco, CA 94107, USA (Dienst: Cloudflare Pages).
+            Mit Cloudflare besteht ein Auftragsverarbeitungsvertrag nach
+            Art. 28 DSGVO (Bestandteil der Cloudflare-Vertragsbedingungen,
+            abrufbar unter cloudflare.com). Soweit dabei Daten in die USA
+            übertragen werden, stützt sich die Übermittlung auf die
+            EU-Standardvertragsklauseln (Art. 46 Abs. 2 lit. c DSGVO) sowie
+            die Zertifizierung von Cloudflare nach dem EU-US Data Privacy
+            Framework (Art. 45 DSGVO).
           </p>
           <p className="mt-3">
             Beim Aufruf der Website verarbeitet der Hoster automatisch
@@ -98,11 +99,10 @@ export default function Datenschutz() {
           <p className="mt-3">
             Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO: unser
             berechtigtes Interesse an der technisch fehlerfreien Darstellung
-            und der Sicherheit der Website. Die Logfiles werden nach{" "}
-            <Platzhalter>
-              Speicherdauer des gewählten Hosters eintragen
-            </Platzhalter>{" "}
-            gelöscht.
+            und der Sicherheit der Website. Cloudflare speichert diese
+            Logdaten nur für einen begrenzten Zeitraum und löscht sie
+            anschließend; wir selbst haben auf die Logdaten keinen Zugriff
+            und führen keine eigenen Server-Logfiles.
           </p>
         </section>
 
