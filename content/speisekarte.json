@@ -2,7 +2,7 @@
   "meta": {
     "gueltigAb": "2026-03-23",
     "quelle": "Transkription der gedruckten Speisekarte 2026/2027 (Scans in assets/originale/scans/)",
-    "pruefHinweis": "Items mit 'pruefen': true waren auf dem Scan schwer lesbar und MÜSSEN vor Livegang gegen die Scans verifiziert werden. Danach Flag entfernen. Generell in Phase 3 einmal komplett gegenlesen.",
+    "pruefHinweis": "Am 12.07.2026 komplett gegen die Scans abgeglichen (alle Kategorien, Namen, Preise, Badges). Keine offenen Prüf-Positionen.",
     "allergenHinweis": "Bei Fragen zu Allergenen und Zusatzstoffen sprich uns einfach an.",
     "mitnahmeHinweis": "Alle Speisen und Getränke auch zum Mitnehmen.",
     "preisHinweis": "Alle Preise inkl. MwSt. Änderungen und Irrtümer vorbehalten."
@@ -35,10 +35,10 @@
       "id": "classics",
       "name": "Classics",
       "items": [
-        { "name": "Maier's Currywurst", "beschreibung": "Auf Wunsch „Extra Scharf“", "preis": 5.9, "tipp": true },
+        { "name": "Maier's Currywurst", "beschreibung": "Auf Wunsch „Extra Scharf“", "preis": 5.9 },
         { "name": "Maier's Bratwurst", "beschreibung": "Mit Röstbrot und Senf", "preis": 5.2 },
         { "name": "Halbes Brathähnchen", "beschreibung": "Knusprig, mit Röstbrot", "preis": 6.9 },
-        { "name": "Maier's Schaschlik", "beschreibung": "Mit Speck, Zwiebel und Paprika", "preis": 6.9 },
+        { "name": "Maier's Schaschlik", "beschreibung": "Mit Speck, Zwiebel und Paprika", "preis": 6.9, "tipp": true },
         { "name": "Bockwurst-Knacker", "preis": 4.5 },
         { "name": "4 Mini Würstchen „Jahrmarkt“", "preis": 4.9 },
         { "name": "Bauern-Frikadelle", "preis": 4.2 },
@@ -56,7 +56,7 @@
       "name": "Schnitzel",
       "items": [
         { "name": "Schnitzel „Wiener Art“", "beschreibung": "Mit Zitrone", "preis": 9.5 },
-        { "name": "Jäger-Schnitzel „Heiko“", "beschreibung": "Mit hausgemachter Champignon-Soße", "preis": 10.9 },
+        { "name": "Jäger-Schnitzel „Heiko“", "beschreibung": "Mit hausgemachter Champignon-Soße", "preis": 10.9, "tipp": true },
         { "name": "Samuray-Schnitzel „pikant“", "beschreibung": "Mit Paprikastreifen", "preis": 10.9, "scharf": true },
         { "name": "Hawaii Schnitzel „Honolulu“", "beschreibung": "Mit Schinken, Ananas und Käse überbacken", "preis": 11.5 }
       ]
@@ -117,7 +117,7 @@
           ]
         },
         { "name": "Balkanteller mit 10 Cevapcici", "beschreibung": "Mit Pommes, knackigem Salat und 2 Dips nach Wahl", "preis": 13.9 },
-        { "name": "Kombiteller", "beschreibung": "4 Nuggets, 4 Cevapcici, 4 Wings – mit Pommes, knackigem Salat und 2 Dips nach Wahl", "preis": 13.9 },
+        { "name": "Kombiteller", "beschreibung": "4 Nuggets, 4 Cevapcici, 4 Wings – mit Pommes, knackigem Salat und 2 Dips nach Wahl", "preis": 13.9, "tipp": true },
         { "name": "Nugget-Box", "beschreibung": "Mit Pommes oder frischem Salat", "preis": 5.5 },
         { "name": "Griechen-Box", "beschreibung": "Mit Pommes oder frischem Salat", "preis": 7.0 },
         {
@@ -137,14 +137,14 @@
       "items": [
         { "name": "XL Hot Dog", "beschreibung": "Mit Brat- oder Bockwurst", "preis": 6.9 },
         { "name": "Hot Dog „Klassik“", "preis": 4.5 },
-        { "name": "XL Samuray-Hot Dog „Feurig & Scharf“", "beschreibung": "XL Hot Dog mit feuriger Soße und frischen Zwiebeln", "preis": 7.5, "scharf": true }
+        { "name": "XL Samuray-Hot Dog „Feurig & Scharf“", "beschreibung": "XL Hot Dog mit feuriger Soße und frischen Zwiebeln", "preis": 7.5, "scharf": true, "tipp": true }
       ]
     },
     {
       "id": "croques",
       "name": "Croques & Cröqchen",
       "beschreibung": "Alle Croques mit knackigem Eisbergsalat, Tomaten, Gurken, Zwiebeln und Käse überbacken (inklusive 1 Dip). Größen: Cröqchen M und Croque XL.",
-      "hinweis": "Die Croques sind nach Straßen in Dietrichsdorf benannt. Namen und Preise in dieser Kategorie unbedingt gegen den Scan prüfen!",
+      "hinweis": "Die Croques sind nach Straßen in Dietrichsdorf benannt.",
       "items": [
         {
           "name": "„Langer Rehm“ (mit Schinken)",
@@ -154,16 +154,21 @@
           ]
         },
         {
-          "name": "„Helenenstraße“ (mit Salami)",
-          "pruefen": true,
+          "name": "„Langer Rehm“ (mit Schinken und Ananas)",
           "varianten": [
             { "name": "Cröqchen M", "preis": 6.0 },
             { "name": "Croque XL", "preis": 10.9 }
           ]
         },
         {
-          "name": "„Hertzstraße“ (mit Sucuk-Wurst)",
-          "pruefen": true,
+          "name": "„Helenenstraße“ (mit Salami)",
+          "varianten": [
+            { "name": "Cröqchen M", "preis": 5.5 },
+            { "name": "Croque XL", "preis": 9.5 }
+          ]
+        },
+        {
+          "name": "„Hertzstraße“ (mit Sucuk Wurst)",
           "varianten": [
             { "name": "Cröqchen M", "preis": 5.5 },
             { "name": "Croque XL", "preis": 9.5 }
@@ -171,7 +176,6 @@
         },
         {
           "name": "„Tiefe Allee“ (mit Thunfisch)",
-          "pruefen": true,
           "varianten": [
             { "name": "Cröqchen M", "preis": 6.0 },
             { "name": "Croque XL", "preis": 10.5 }
@@ -179,7 +183,6 @@
         },
         {
           "name": "„Strohredder“ (mit Gyros)",
-          "pruefen": true,
           "varianten": [
             { "name": "Cröqchen M", "preis": 6.0 },
             { "name": "Croque XL", "preis": 10.5 }
@@ -187,7 +190,6 @@
         },
         {
           "name": "„Hermannstraße“ (mit Dönerfleisch)",
-          "pruefen": true,
           "varianten": [
             { "name": "Cröqchen M", "preis": 6.0 },
             { "name": "Croque XL", "preis": 10.5 }
@@ -196,7 +198,6 @@
         {
           "name": "„Ivensring“ (mit Feta oder Falafel)",
           "vegetarisch": true,
-          "pruefen": true,
           "varianten": [
             { "name": "Cröqchen M", "preis": 5.0 },
             { "name": "Croque XL", "preis": 9.0 }
@@ -210,6 +211,7 @@
       "items": [
         {
           "name": "Hamburger",
+          "beschreibung": "Mit knackigem Eisbergsalat, Tomate und Gurke",
           "varianten": [
             { "name": "Klassik (1 Patty)", "preis": 5.0 },
             { "name": "XL (2 Patties)", "preis": 9.0 },
@@ -218,6 +220,7 @@
         },
         {
           "name": "Cheeseburger",
+          "beschreibung": "Mit knackigem Eisbergsalat, Tomate und Gurke",
           "varianten": [
             { "name": "Klassik (1 Patty)", "preis": 6.0 },
             { "name": "XL (2 Patties)", "preis": 9.5 },
@@ -233,7 +236,6 @@
         {
           "name": "Chickenburger",
           "beschreibung": "Hähnchenfilet in krosser Panade, knackiger Eisbergsalat, Tomate, Gurke und Mayonnaise",
-          "pruefen": true,
           "varianten": [
             { "name": "Klassik „Küken“ (1 Patty)", "preis": 6.0 },
             { "name": "XL „Huhn“ (2 Patties)", "preis": 11.9 }
@@ -243,7 +245,8 @@
           "name": "XL Samuray Burger „Feurig“",
           "beschreibung": "Burger XL mit 2 Patties, Eisbergsalat, Tomate, frischen Zwiebeln, feuriger Samuray-Soße, Curry-Ketchup und Chiliflocken",
           "preis": 11.9,
-          "scharf": true
+          "scharf": true,
+          "tipp": true
         }
       ]
     },
@@ -251,7 +254,7 @@
       "id": "doener",
       "name": "Döner",
       "items": [
-        { "name": "Fleischteller „Alanya“", "beschreibung": "Mit Dönerfleisch, Pommes, Salat und Soße", "preis": 14.9, "tipp": true },
+        { "name": "Fleischteller „Alanya“", "beschreibung": "Mit Dönerfleisch, Pommes, Salat und Soße", "preis": 14.9 },
         {
           "name": "Handy-Taschen",
           "varianten": [
@@ -270,8 +273,9 @@
         },
         {
           "name": "Jumbo-Taschen",
+          "tipp": true,
           "varianten": [
-            { "name": "Mit Fleisch", "preis": 10.9 },
+            { "name": "Der „Endlich-Satt“ mit Fleisch", "preis": 10.9 },
             { "name": "Mit Fleisch und Fetakäse", "preis": 11.9 },
             { "name": "Vegetarisch – mit Fetakäse oder Falafel", "preis": 9.9, "vegetarisch": true }
           ]
@@ -359,15 +363,13 @@
         {
           "name": "Leberkäse",
           "beschreibung": "Mit Bratkartoffeln, Spiegelei, Gewürzgurke und Salatbeilage",
-          "preis": 15.5,
-          "pruefen": true
+          "preis": 15.5
         },
         {
           "name": "Hausgemachtes Sauerfleisch",
           "beschreibung": "Mit Bratkartoffeln, Remoulade, Gewürzgurke und Salatbeilage",
           "preis": 16.5,
-          "tipp": true,
-          "pruefen": true
+          "tipp": true
         },
         {
           "name": "Holzfällersteak",

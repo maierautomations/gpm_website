@@ -46,7 +46,9 @@ const warumMaier = [
 ] as const;
 
 export default function Startseite() {
-  const bestseller = getBestseller();
+  // PRD §6.1: 4–6 Karten. Es gibt mehr Tipp-Gerichte auf der Karte –
+  // gezeigt werden die ersten 6 in Kartenreihenfolge.
+  const bestseller = getBestseller().slice(0, 6);
 
   return (
     <>
