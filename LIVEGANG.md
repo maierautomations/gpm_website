@@ -99,13 +99,14 @@ Dashboard → **Workers & Pages** → **Create** → **Pages** → **Connect to 
 
 ## Teil C: DNS-Umzug zu Cloudflare (erst wenn Teil A geklärt ist)
 
-> **Plan B, falls der Registrar länger auf sich warten lässt:** Da das Wix-DNS
-> editierbar ist, kann übergangsweise `www.grillpartner-maier.de` live gehen –
-> in Cloudflare Pages `www.grillpartner-maier.de` als Custom Domain hinzufügen
-> (Cloudflare zeigt dann ein CNAME-Ziel an) und im Wix-DNS den bestehenden
-> CNAME `www` von `grillpartner-maier.de` auf dieses Ziel ändern. Die
-> Hauptdomain ohne www bleibt dabei tot (bräuchte den Nameserver-Wechsel) –
-> also nur als Notlösung, nicht als Endzustand.
+> **Plan B — ✅ umgesetzt (12.07.2026, ~21:20 Uhr):**
+> `www.grillpartner-maier.de` ist live! Im Wix-DNS zeigt der www-CNAME jetzt
+> auf `gpm-website.pages.dev`, die Custom Domain ist in Cloudflare Pages
+> „Active", Zertifikat gültig bis 10.10.2026. Alle Seiten und Redirects über
+> www getestet – grün. **Die Hauptdomain ohne www bleibt tot**, bis die
+> Nameserver umgestellt sind (Teil A/Weg 1+2 weiterverfolgen!). Nach dem
+> NS-Wechsel: www-CNAME zeigt dann via Cloudflare-DNS weiter auf Pages,
+> zusätzlich Apex verbinden + Redirect www→Apex einrichten (Schritt 6 unten).
 
 Reihenfolge so einhalten, dann gibt es keinen Moment, in dem etwas Neues offline
 ist (die alte Seite ist ohnehin schon tot):
