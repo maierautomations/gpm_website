@@ -1,0 +1,400 @@
+{
+  "meta": {
+    "gueltigAb": "2026-03-23",
+    "quelle": "Transkription der gedruckten Speisekarte 2026/2027 (Scans in assets/originale/scans/)",
+    "pruefHinweis": "Items mit 'pruefen': true waren auf dem Scan schwer lesbar und MÜSSEN vor Livegang gegen die Scans verifiziert werden. Danach Flag entfernen. Generell in Phase 3 einmal komplett gegenlesen.",
+    "allergenHinweis": "Bei Fragen zu Allergenen und Zusatzstoffen sprich uns einfach an.",
+    "mitnahmeHinweis": "Alle Speisen und Getränke auch zum Mitnehmen.",
+    "preisHinweis": "Alle Preise inkl. MwSt. Änderungen und Irrtümer vorbehalten."
+  },
+  "dips": {
+    "sorten": [
+      "Mayonnaise",
+      "Ketchup",
+      "Hausdressing (American-Joghurt)",
+      "Curry-Soße",
+      "Chili-Soße",
+      "Remoulade",
+      "Samuray-Soße",
+      "Knoblauch-Soße",
+      "Joppie-Soße",
+      "Barbecue-Soße"
+    ],
+    "zusatzDipPreis": 0.6,
+    "extraSamurayScharfPreis": 0.8,
+    "proPortion": [
+      { "name": "Ketchup", "preis": 0.6 },
+      { "name": "Mayo", "preis": 0.6 },
+      { "name": "Rot-Weiß", "preis": 1.0 },
+      { "name": "Joppie Soße", "preis": 0.6 },
+      { "name": "Samuray Soße (scharf)", "preis": 0.8 }
+    ]
+  },
+  "kategorien": [
+    {
+      "id": "classics",
+      "name": "Classics",
+      "items": [
+        { "name": "Maier's Currywurst", "beschreibung": "Auf Wunsch „Extra Scharf“", "preis": 5.9, "tipp": true },
+        { "name": "Maier's Bratwurst", "beschreibung": "Mit Röstbrot und Senf", "preis": 5.2 },
+        { "name": "Halbes Brathähnchen", "beschreibung": "Knusprig, mit Röstbrot", "preis": 6.9 },
+        { "name": "Maier's Schaschlik", "beschreibung": "Mit Speck, Zwiebel und Paprika", "preis": 6.9 },
+        { "name": "Bockwurst-Knacker", "preis": 4.5 },
+        { "name": "4 Mini Würstchen „Jahrmarkt“", "preis": 4.9 },
+        { "name": "Bauern-Frikadelle", "preis": 4.2 },
+        {
+          "name": "Curry-Box mit Pommes",
+          "varianten": [
+            { "name": "Normal", "preis": 5.5 },
+            { "name": "XXL", "preis": 7.0 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "schnitzel",
+      "name": "Schnitzel",
+      "items": [
+        { "name": "Schnitzel „Wiener Art“", "beschreibung": "Mit Zitrone", "preis": 9.5 },
+        { "name": "Jäger-Schnitzel „Heiko“", "beschreibung": "Mit hausgemachter Champignon-Soße", "preis": 10.9 },
+        { "name": "Samuray-Schnitzel „pikant“", "beschreibung": "Mit Paprikastreifen", "preis": 10.9, "scharf": true },
+        { "name": "Hawaii Schnitzel „Honolulu“", "beschreibung": "Mit Schinken, Ananas und Käse überbacken", "preis": 11.5 }
+      ]
+    },
+    {
+      "id": "salate",
+      "name": "Salate",
+      "items": [
+        { "name": "Gemischter Salat „D-Dorf“", "preis": 6.9, "vegetarisch": true },
+        { "name": "Gemischter Salat mit Thunfisch", "preis": 9.5 },
+        { "name": "Gemischter Salat mit Schinken und Gouda", "preis": 9.5 },
+        { "name": "Gemischter Salat mit Feta", "preis": 9.5, "vegetarisch": true },
+        {
+          "name": "Portion",
+          "varianten": [
+            { "name": "Tzatziki", "preis": 3.5, "vegetarisch": true },
+            { "name": "Kartoffelsalat", "preis": 3.9 },
+            { "name": "Weißkrautsalat", "preis": 3.9, "vegetarisch": true },
+            { "name": "Nudelsalat", "preis": 3.9 },
+            { "name": "American Coleslaw", "preis": 3.9, "vegetarisch": true }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pommes-und-co",
+      "name": "Pommes & Co",
+      "items": [
+        { "name": "Portion Pommes", "beschreibung": "Nach „Maier“-Qualität", "preis": 4.0, "vegetarisch": true },
+        { "name": "Pommes XXL Bigpack", "beschreibung": "Nach „Maier“-Qualität", "preis": 7.5, "vegetarisch": true },
+        { "name": "Kroketten", "preis": 4.5, "vegetarisch": true },
+        { "name": "Potato Wedges (Kartoffelecken)", "preis": 4.5, "vegetarisch": true },
+        { "name": "Smiley Pommes", "preis": 4.5, "vegetarisch": true },
+        { "name": "Gitter Pommes", "preis": 5.0, "vegetarisch": true },
+        {
+          "name": "Fritten Spezial",
+          "beschreibung": "Mit Käse überbacken, wahlweise mit Röstzwiebeln oder frischen Zwiebeln",
+          "tipp": true,
+          "vegetarisch": true,
+          "varianten": [
+            { "name": "Lady Portion (inklusive 1 Dip)", "preis": 6.2 },
+            { "name": "Männer Portion (inklusive 2 Dips)", "preis": 7.5 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fingerfood",
+      "name": "Fingerfood",
+      "items": [
+        {
+          "name": "Chicken Nuggets aus Filet",
+          "beschreibung": "Mit Pommes, American Coleslaw und Dips nach Wahl",
+          "varianten": [
+            { "name": "Lady Portion (inklusive 1 Dip)", "preis": 7.5 },
+            { "name": "Männer Portion (inklusive 2 Dips)", "preis": 11.5 },
+            { "name": "„The Rock“ Portion (inklusive 3 Dips)", "preis": 14.5 }
+          ]
+        },
+        { "name": "Balkanteller mit 10 Cevapcici", "beschreibung": "Mit Pommes, knackigem Salat und 2 Dips nach Wahl", "preis": 13.9 },
+        { "name": "Kombiteller", "beschreibung": "4 Nuggets, 4 Cevapcici, 4 Wings – mit Pommes, knackigem Salat und 2 Dips nach Wahl", "preis": 13.9 },
+        { "name": "Nugget-Box", "beschreibung": "Mit Pommes oder frischem Salat", "preis": 5.5 },
+        { "name": "Griechen-Box", "beschreibung": "Mit Pommes oder frischem Salat", "preis": 7.0 },
+        {
+          "name": "Fingerfood Pack",
+          "beschreibung": "Chicken Wings (Barbecue), Chicken Nuggets aus Filet oder Cevapcici „Athen“",
+          "varianten": [
+            { "name": "6er Pack (inkl. 1 Dip)", "preis": 5.9, "hinweis": "jeweils" },
+            { "name": "12er Pack (inkl. 2 Dips)", "preis": 8.5, "hinweis": "jeweils" },
+            { "name": "20er Pack (inkl. 3 Dips)", "preis": 12.9, "hinweis": "jeweils" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hot-dogs",
+      "name": "Hot Dogs",
+      "items": [
+        { "name": "XL Hot Dog", "beschreibung": "Mit Brat- oder Bockwurst", "preis": 6.9 },
+        { "name": "Hot Dog „Klassik“", "preis": 4.5 },
+        { "name": "XL Samuray-Hot Dog „Feurig & Scharf“", "beschreibung": "XL Hot Dog mit feuriger Soße und frischen Zwiebeln", "preis": 7.5, "scharf": true }
+      ]
+    },
+    {
+      "id": "croques",
+      "name": "Croques & Cröqchen",
+      "beschreibung": "Alle Croques mit knackigem Eisbergsalat, Tomaten, Gurken, Zwiebeln und Käse überbacken (inklusive 1 Dip). Größen: Cröqchen M und Croque XL.",
+      "hinweis": "Die Croques sind nach Straßen in Dietrichsdorf benannt. Namen und Preise in dieser Kategorie unbedingt gegen den Scan prüfen!",
+      "items": [
+        {
+          "name": "„Langer Rehm“ (mit Schinken)",
+          "varianten": [
+            { "name": "Cröqchen M", "preis": 5.5 },
+            { "name": "Croque XL", "preis": 9.5 }
+          ]
+        },
+        {
+          "name": "„Helenenstraße“ (mit Salami)",
+          "pruefen": true,
+          "varianten": [
+            { "name": "Cröqchen M", "preis": 6.0 },
+            { "name": "Croque XL", "preis": 10.9 }
+          ]
+        },
+        {
+          "name": "„Hertzstraße“ (mit Sucuk-Wurst)",
+          "pruefen": true,
+          "varianten": [
+            { "name": "Cröqchen M", "preis": 5.5 },
+            { "name": "Croque XL", "preis": 9.5 }
+          ]
+        },
+        {
+          "name": "„Tiefe Allee“ (mit Thunfisch)",
+          "pruefen": true,
+          "varianten": [
+            { "name": "Cröqchen M", "preis": 6.0 },
+            { "name": "Croque XL", "preis": 10.5 }
+          ]
+        },
+        {
+          "name": "„Strohredder“ (mit Gyros)",
+          "pruefen": true,
+          "varianten": [
+            { "name": "Cröqchen M", "preis": 6.0 },
+            { "name": "Croque XL", "preis": 10.5 }
+          ]
+        },
+        {
+          "name": "„Hermannstraße“ (mit Dönerfleisch)",
+          "pruefen": true,
+          "varianten": [
+            { "name": "Cröqchen M", "preis": 6.0 },
+            { "name": "Croque XL", "preis": 10.5 }
+          ]
+        },
+        {
+          "name": "„Ivensring“ (mit Feta oder Falafel)",
+          "vegetarisch": true,
+          "pruefen": true,
+          "varianten": [
+            { "name": "Cröqchen M", "preis": 5.0 },
+            { "name": "Croque XL", "preis": 9.0 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "burger",
+      "name": "Burger",
+      "items": [
+        {
+          "name": "Hamburger",
+          "varianten": [
+            { "name": "Klassik (1 Patty)", "preis": 5.0 },
+            { "name": "XL (2 Patties)", "preis": 9.0 },
+            { "name": "XXL (3 Patties)", "preis": 11.9 }
+          ]
+        },
+        {
+          "name": "Cheeseburger",
+          "varianten": [
+            { "name": "Klassik (1 Patty)", "preis": 6.0 },
+            { "name": "XL (2 Patties)", "preis": 9.5 },
+            { "name": "XXL (3 Patties)", "preis": 12.9 }
+          ]
+        },
+        {
+          "name": "Burger „Meister“",
+          "beschreibung": "Burger XL mit 2 Patties, krossem Bacon, Eisbergsalat, Tomate, Gurke, Spiegelei und Mayonnaise. Dazu ein American Coleslaw.",
+          "preis": 11.9,
+          "tipp": true
+        },
+        {
+          "name": "Chickenburger",
+          "beschreibung": "Hähnchenfilet in krosser Panade, knackiger Eisbergsalat, Tomate, Gurke und Mayonnaise",
+          "pruefen": true,
+          "varianten": [
+            { "name": "Klassik „Küken“ (1 Patty)", "preis": 6.0 },
+            { "name": "XL „Huhn“ (2 Patties)", "preis": 11.9 }
+          ]
+        },
+        {
+          "name": "XL Samuray Burger „Feurig“",
+          "beschreibung": "Burger XL mit 2 Patties, Eisbergsalat, Tomate, frischen Zwiebeln, feuriger Samuray-Soße, Curry-Ketchup und Chiliflocken",
+          "preis": 11.9,
+          "scharf": true
+        }
+      ]
+    },
+    {
+      "id": "doener",
+      "name": "Döner",
+      "items": [
+        { "name": "Fleischteller „Alanya“", "beschreibung": "Mit Dönerfleisch, Pommes, Salat und Soße", "preis": 14.9, "tipp": true },
+        {
+          "name": "Handy-Taschen",
+          "varianten": [
+            { "name": "Der „Kleine“", "preis": 5.5 },
+            { "name": "Mit Fleisch und Fetakäse", "preis": 6.2 },
+            { "name": "Vegetarisch – mit Fetakäse oder Falafel", "preis": 5.5, "vegetarisch": true }
+          ]
+        },
+        {
+          "name": "Klassik-Taschen",
+          "varianten": [
+            { "name": "Der „Legendäre“ mit Fleisch", "preis": 8.2 },
+            { "name": "Mit Fleisch und Fetakäse", "preis": 8.9 },
+            { "name": "Vegetarisch – mit Fetakäse oder Falafel", "preis": 7.9, "vegetarisch": true }
+          ]
+        },
+        {
+          "name": "Jumbo-Taschen",
+          "varianten": [
+            { "name": "Mit Fleisch", "preis": 10.9 },
+            { "name": "Mit Fleisch und Fetakäse", "preis": 11.9 },
+            { "name": "Vegetarisch – mit Fetakäse oder Falafel", "preis": 9.9, "vegetarisch": true }
+          ]
+        },
+        {
+          "name": "Dürümchen",
+          "varianten": [
+            { "name": "Der „Einsteiger“", "preis": 6.3 },
+            { "name": "Mit Fleisch und Fetakäse", "preis": 6.9 },
+            { "name": "Vegetarisch – mit Fetakäse oder Falafel", "preis": 5.9, "vegetarisch": true }
+          ]
+        },
+        {
+          "name": "Dürüm",
+          "varianten": [
+            { "name": "Der „Für Fortgeschrittene“", "preis": 9.5 },
+            { "name": "Mit Fleisch und Fetakäse", "preis": 10.5 },
+            { "name": "Vegetarisch – mit Fetakäse oder Falafel", "preis": 8.9, "vegetarisch": true }
+          ]
+        },
+        {
+          "name": "Döner Box",
+          "beschreibung": "Mit Pommes oder frischem Salat",
+          "varianten": [
+            { "name": "Normal (inklusive 2 Dips)", "preis": 5.5 },
+            { "name": "XXL (inklusive 3 Dips)", "preis": 7.0 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gyros",
+      "name": "Gyros",
+      "items": [
+        { "name": "Fleischteller „Rhodos“", "beschreibung": "Mit Gyrosfleisch, Pommes, Salat und Soße", "preis": 16.0, "tipp": true },
+        {
+          "name": "Handy Gyros-Tasche",
+          "varianten": [
+            { "name": "Mit Fleisch", "preis": 5.9 },
+            { "name": "Mit Fleisch und Fetakäse", "preis": 6.8 }
+          ]
+        },
+        {
+          "name": "Gyros-Tasche",
+          "varianten": [
+            { "name": "Mit Fleisch", "preis": 8.5 },
+            { "name": "Mit Fleisch und Fetakäse", "preis": 9.2 }
+          ]
+        },
+        {
+          "name": "Jumbo-Gyros-Tasche",
+          "varianten": [
+            { "name": "Mit Fleisch", "preis": 11.5 },
+            { "name": "Mit Fleisch und Fetakäse", "preis": 12.9 }
+          ]
+        },
+        {
+          "name": "Gyros-Dürümchen",
+          "varianten": [
+            { "name": "Mit Fleisch", "preis": 6.9 },
+            { "name": "Mit Fleisch und Fetakäse", "preis": 7.3 }
+          ]
+        },
+        {
+          "name": "Gyros-Dürüm",
+          "varianten": [
+            { "name": "Mit Fleisch", "preis": 10.2 },
+            { "name": "Mit Fleisch und Fetakäse", "preis": 10.9 }
+          ]
+        },
+        {
+          "name": "Gyros-Box",
+          "beschreibung": "Mit Pommes oder frischem Salat",
+          "varianten": [
+            { "name": "Normal (inklusive 2 Dips)", "preis": 5.5 },
+            { "name": "XXL (inklusive 3 Dips)", "preis": 7.0 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "regional",
+      "name": "Regional",
+      "items": [
+        {
+          "name": "Leberkäse",
+          "beschreibung": "Mit Bratkartoffeln, Spiegelei, Gewürzgurke und Salatbeilage",
+          "preis": 15.5,
+          "pruefen": true
+        },
+        {
+          "name": "Hausgemachtes Sauerfleisch",
+          "beschreibung": "Mit Bratkartoffeln, Remoulade, Gewürzgurke und Salatbeilage",
+          "preis": 16.5,
+          "tipp": true,
+          "pruefen": true
+        },
+        {
+          "name": "Holzfällersteak",
+          "beschreibung": "Mit Bratkartoffeln, Salatbeilage, Kräuterbutter und Gewürzgurke",
+          "preis": 16.5
+        },
+        {
+          "name": "Bratkartoffeln mit Spiegelei und Bacon",
+          "beschreibung": "Mit 2 Spiegeleiern, Baconstreifen, Salatbeilage und Gewürzgurke",
+          "preis": 10.9
+        },
+        {
+          "name": "Bratkartoffeln mit Speck",
+          "beschreibung": "Mit Zwiebeln und Gewürzgurke",
+          "preis": 5.5
+        }
+      ]
+    },
+    {
+      "id": "kindermenu",
+      "name": "Kindermenü",
+      "beschreibung": "Je 5,90 € – inklusive einer Capri-Sonne und einem Lolli",
+      "items": [
+        { "name": "Kermit", "beschreibung": "3 Chicken-Dinosaurier mit Smiley Pommes", "preis": 5.9 },
+        { "name": "Spongebob", "beschreibung": "Hamburger mit Smiley Pommes", "preis": 5.9 },
+        { "name": "Micky Mouse", "beschreibung": "3 Mini-Würstchen mit Smiley Pommes", "preis": 5.9 }
+      ]
+    }
+  ]
+}
