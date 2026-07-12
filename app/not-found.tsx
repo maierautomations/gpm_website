@@ -1,6 +1,14 @@
+import type { Metadata } from "next";
 import { Button } from "@/components/Button";
 import { Container } from "@/components/Container";
 import { SectionEyebrow } from "@/components/SectionEyebrow";
+
+export const metadata: Metadata = {
+  title: "Seite nicht gefunden – Grill-Partner Maier",
+  robots: { index: false },
+  // Sonst erbt die Seite das Canonical der Startseite aus dem Layout.
+  alternates: { canonical: null },
+};
 
 /** 404 nach PRD §6.8. */
 export default function NotFound() {

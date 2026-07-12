@@ -6,12 +6,17 @@ import { KaroKante } from "@/components/KaroKante";
 import { SectionEyebrow } from "@/components/SectionEyebrow";
 import { MailIcon, TelefonIcon } from "@/components/icons";
 import { betrieb } from "@/lib/betrieb";
+import { seitenMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Eventgastronomie in Kiel & Schleswig-Holstein",
-  description:
+// Title aus PRD §9.1 (ohne Marken-Suffix, sonst > 60 Zeichen); die
+// Description fehlt dort (Tabellenzeile durch das Pipe-Zeichen
+// zerschnitten) – diese hier ist eigener Vorschlag.
+export const metadata: Metadata = seitenMeta({
+  titel: "Eventgastronomie in Kiel & Schleswig-Holstein",
+  beschreibung:
     "Ob Firmenfeier, Hochzeit oder Stadtfest: Maier's Eventgastronomie kommt mit Grill und Team zu euch – in Kiel und ganz Schleswig-Holstein. Tel. 0431 20 36 15.",
-};
+  pfad: "/events",
+});
 
 /** Events nach PRD §6.4: Copy, Event-Fotos, Anfrage-Block ohne Formular. */
 

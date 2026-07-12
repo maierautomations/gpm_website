@@ -6,12 +6,16 @@ import { KaroKante } from "@/components/KaroKante";
 import { SectionEyebrow } from "@/components/SectionEyebrow";
 import { RouteIcon } from "@/components/icons";
 import { adresseZeile, betrieb } from "@/lib/betrieb";
+import { seitenMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Über uns – Familienbetrieb seit 1968 | Grill-Partner Maier",
-  description:
+// Title aus PRD §9.1; die Description fehlt dort (Tabellenzeile durch
+// das Pipe-Zeichen zerschnitten) – diese hier ist eigener Vorschlag.
+export const metadata: Metadata = seitenMeta({
+  titel: "Über uns – Familienbetrieb seit 1968 | Grill-Partner Maier",
+  beschreibung:
     "Seit 1968 am Langen Rehm in Kiel-Dietrichsdorf: Grill-Partner Maier ist ein Familienbetrieb – frisch, ehrlich und ohne Schnickschnack. Täglich 11–21 Uhr.",
-};
+  pfad: "/ueber-uns",
+});
 
 /** Über uns nach PRD §6.3: Geschichte, Foto-Reihe, Abschluss-CTA. */
 

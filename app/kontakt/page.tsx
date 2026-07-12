@@ -10,12 +10,15 @@ import {
   TelefonIcon,
 } from "@/components/icons";
 import { betrieb } from "@/lib/betrieb";
+import { seitenMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Kontakt & Anfahrt – Grill-Partner Maier Kiel",
-  description:
+// Title/Description aus PRD §9.1.
+export const metadata: Metadata = seitenMeta({
+  titel: "Kontakt & Anfahrt – Grill-Partner Maier Kiel",
+  beschreibung:
     "Langer Rehm 25, 24149 Kiel-Dietrichsdorf. Täglich 11–21 Uhr. Tel. 0431 20 36 15. Kostenlose Parkplätze direkt am Laden.",
-};
+  pfad: "/kontakt",
+});
 
 /**
  * Kontakt nach PRD §6.5: Adresse, Öffnungszeiten-Tabelle, klickbares

@@ -10,8 +10,40 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
-  // 301-Redirects der alten WordPress-URLs (PRD §8.6) folgen in Phase 7 –
-  // der Mechanismus hängt vom Hoster ab (next.config.ts vs. _redirects).
+  // 301-Redirects der alten WordPress-URLs (PRD §8.6).
+  // ACHTUNG: Bei `output: 'export'` greifen sie nicht automatisch – sie
+  // wirken nur, wenn in Phase 7 auf Vercel (ohne Export) gehostet wird.
+  // Bei Option B (Cloudflare Pages) stattdessen als `_redirects`-Datei
+  // umsetzen (PRD §8.7); die Liste hier ist dann die Vorlage.
+  async redirects() {
+    return [
+      {
+        source: "/unser-hauptstandort/delizioso-menu/",
+        destination: "/speisekarte",
+        permanent: true,
+      },
+      {
+        source: "/unser-hauptstandort/angebotskalender/",
+        destination: "/speisekarte",
+        permanent: true,
+      },
+      {
+        source: "/unser-hauptstandort/:rest*",
+        destination: "/",
+        permanent: true,
+      },
+      {
+        source: "/seite-unter-bearbeitung/",
+        destination: "/",
+        permanent: true,
+      },
+      // /kontakt/ und /impressum/ (alte Trailing-Slash-URLs) leitet Next
+      // ohne `trailingSlash` ohnehin auf /kontakt bzw. /impressum um –
+      // hier trotzdem explizit, damit die PRD-§8.6-Liste vollständig ist.
+      { source: "/kontakt/", destination: "/kontakt", permanent: true },
+      { source: "/impressum/", destination: "/impressum", permanent: true },
+    ];
+  },
 };
 
 export default nextConfig;

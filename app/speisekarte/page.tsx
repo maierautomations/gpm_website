@@ -12,12 +12,15 @@ import {
   speisekarte,
   type Kategorie,
 } from "@/lib/speisekarte";
+import { seitenMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Speisekarte – Grill-Partner Maier, Kiel-Dietrichsdorf",
-  description:
-    "Currywurst, Schnitzel, Croques, Burger, Döner, Gyros und mehr – die komplette Speisekarte mit Preisen. Täglich 11–21 Uhr, alles auch zum Mitnehmen.",
-};
+// Title/Description aus PRD §9.1.
+export const metadata: Metadata = seitenMeta({
+  titel: "Speisekarte – Grill-Partner Maier Kiel",
+  beschreibung:
+    "Die komplette Karte mit Preisen: Currywurst, Döner, Gyros, Schnitzel, Burger, Croques & Kindermenü. Täglich 11–21 Uhr in Kiel-Dietrichsdorf.",
+  pfad: "/speisekarte",
+});
 
 /**
  * Speisekarte nach PRD §6.2: Kategorien in Kartenreihenfolge aus

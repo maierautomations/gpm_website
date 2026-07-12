@@ -19,6 +19,8 @@ import { speisekarte } from "@/lib/speisekarte";
 export const metadata: Metadata = {
   title: "Styleguide (intern) – Grill-Partner Maier",
   robots: { index: false, follow: false },
+  // Sonst erbt die Seite das Canonical der Startseite aus dem Layout.
+  alternates: { canonical: null },
 };
 
 const farben = [
