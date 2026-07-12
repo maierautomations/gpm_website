@@ -53,8 +53,9 @@ export function seitenMeta({
 
 /**
  * JSON-LD `FastFoodRestaurant` nach PRD §8.4 – wird im Root-Layout
- * gerendert. Geo-Koordinaten sind Platzhalter und müssen vor Livegang
- * aus Google Maps kopiert werden.
+ * gerendert. Geo-Koordinaten: Langer Rehm 25 via OpenStreetMap/Photon
+ * geocodiert (12.07.2026, beide Quellen identisch). Gegencheck: Werte
+ * in Google Maps einfügen → Pin muss auf dem Laden landen.
  */
 export const restaurantJsonLd = {
   "@context": "https://schema.org",
@@ -73,8 +74,8 @@ export const restaurantJsonLd = {
   },
   geo: {
     "@type": "GeoCoordinates",
-    latitude: "[PLATZHALTER: Breitengrad aus Google Maps kopieren]",
-    longitude: "[PLATZHALTER: Längengrad aus Google Maps kopieren]",
+    latitude: 54.335656,
+    longitude: 10.188942,
   },
   openingHoursSpecification: {
     "@type": "OpeningHoursSpecification",

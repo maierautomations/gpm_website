@@ -39,7 +39,7 @@ node scripts/bilder-optimieren.mjs   # Bilder aus assets/originale -> public/bil
 ## Content-Regeln
 
 - Alle UI-Texte Deutsch, **Du-Form**, bodenständig-norddeutsch. Verboten: „kulinarische Reise", „Genussmomente", „Gaumenfreuden" und ähnliche Floskeln.
-- Preise/Gerichte AUSSCHLIESSLICH aus `content/speisekarte.json`, Wochenangebote aus `content/wochenangebote.json`. Nie Preise erfinden, runden oder hardcoden. Format: `X,XX €`. Stand 12.07.2026: beide komplett gegen die Scans verifiziert, keine offenen `pruefen`-Flags. Offen: Slush-Preise (Scan fehlt).
+- Preise/Gerichte AUSSCHLIESSLICH aus `content/speisekarte.json`, Wochenangebote aus `content/wochenangebote.json`. Nie Preise erfinden, runden oder hardcoden. Format: `X,XX €`. Stand 12.07.2026: beide komplett gegen die Scans verifiziert, keine offenen `pruefen`-Flags. Slush gibt es nicht (bestätigt von Dominik, 12.07.2026).
 - Betriebsfakten (Zeiten, Adresse, Telefon) nur aus PRD §2.1, zentral in `lib/betrieb.ts` gepflegt. Öffnungszeiten sind 11:00–21:00 (NICHT 22:00 – das stand nur auf der alten Website).
 - Unbekannte Fakten NIE erfinden: als `[PLATZHALTER: …]` einfügen und am Ende der Antwort auflisten. Items mit `"pruefen": true` im Dev-Modus sichtbar markieren.
 
