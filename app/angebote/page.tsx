@@ -18,7 +18,7 @@ import {
 export const metadata: Metadata = seitenMeta({
   titel: "Wochenangebote – jeden Montag ein neues Thema | Grill-Partner Maier",
   beschreibung:
-    "Acht Themenwochen im festen Wechsel: Burger, Fleischteller, Gockel, Schweine, Türkische, Croque, Wurst und Boxen Woche – mit allen Angeboten, Preisen und dem Kalender 2026.",
+    `Acht Themenwochen im festen Wechsel: Burger, Fleischteller, Hähnchen, Schweine, Türkische, Croque, Wurst und Boxen Woche – mit allen Angeboten, Preisen und dem Kalender ${KALENDER_JAHR}.`,
   pfad: "/angebote",
 });
 
@@ -64,9 +64,9 @@ export default function Angebote() {
           Jede Woche ein anderes Thema.
         </h1>
         <p className="mt-4 max-w-2xl text-lg text-ink-soft">
-          Acht Themenwochen im festen Wechsel: Jeden Montag ist die nächste
-          dran, nach Woche 8 geht&apos;s wieder von vorn. Die Angebote gelten
-          die ganze Woche – von Montag bis Sonntag, täglich{" "}
+          Acht Themenwochen im festen Wechsel: Normalerweise montags beginnt die nächste,
+          nach Woche 8 geht&apos;s wieder von vorn. Zum 1. Januar gibt es einen
+          Sonderwechsel zur Burger-Woche. Die Angebote gelten im angegebenen Zeitraum, täglich{" "}
           {betrieb.oeffnungszeiten.taeglich} bei uns im Laden.
         </p>
         <div className="mt-8">
@@ -91,7 +91,7 @@ export default function Angebote() {
           </h2>
           <p className="mt-3 max-w-2xl text-lg text-ink-soft">
             So planst du deine Lieblingswoche: Die Nummer vorn ist das Thema,
-            jede Zeile eine Woche von Montag bis Sonntag. Tipp auf eine
+            jede Zeile einen Angebotszeitraum. Tipp auf eine
             Zeile, dann springst du zum Angebot.
           </p>
           <WochenKalender themen={wochenThemen} wochen={wochen} />
