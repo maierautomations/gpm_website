@@ -6,9 +6,9 @@ import { betrieb } from "@/lib/betrieb";
  * für Themenwochen, Angebote und Angebotspreise (Plakat-Scans in
  * assets/originale/wochenangebote/). Nichts hardcoden, nichts runden.
  *
- * 8 Themenwochen im festen Zyklus (1 → 2 → … → 8 → 1), Wechsel jeden
- * Montag, gültig Montag–Sonntag. Reihenfolge und Zuordnung sind gegen
- * den gedruckten Jahresplaner 2026 verifiziert (assets/originale/kalender/).
+ * 8 Themenwochen im festen Zyklus (1 → 2 → … → 8 → 1), normalerweise
+ * Montag–Sonntag. Die Jahresplaner 2026 und 2027 bestätigen den Wechsel
+ * auf Burger am 01.01.2027 und auf Fleischteller am 04.01.2027.
  *
  * Alle Datumsrechnung läuft zur Build-Zeit in UTC-Millisekunden:
  * UTC kennt keine Sommerzeit, eine Woche ist damit exakt 7 Tage.
@@ -54,8 +54,11 @@ export const wochenThemen: WochenThema[] = wochenangeboteJson.themen;
 export const ANKER_MONTAG = "2025-12-29";
 export const ANKER_THEMA_NR = 1;
 
-/** Kalenderjahr der Jahresübersicht – für 2027 nur diese Zeile ändern. */
-export const KALENDER_JAHR = 2026;
+/** Jahreswechsel laut gedrucktem Planer 2027, bestätigt am 28.12.2026. */
+export const KALENDER_JAHR = 2027;
+const NEUJAHR_ISO = "2027-01-01";
+const ANKER_2027_MONTAG = "2027-01-04";
+const ANKER_2027_THEMA_NR = 2;
 
 const TAG_MS = 86_400_000;
 const WOCHE_MS = 7 * TAG_MS;
@@ -89,8 +92,10 @@ function kw1Montag(jahr: number): number {
 }
 
 // Fehlkonfiguration soll den Build stoppen, nicht leise falsch rechnen.
-if (new Date(utcMs(ANKER_MONTAG)).getUTCDay() !== 1) {
-  throw new Error(`ANKER_MONTAG ${ANKER_MONTAG} ist kein Montag.`);
+for (const anker of [ANKER_MONTAG, ANKER_2027_MONTAG]) {
+  if (new Date(utcMs(anker)).getUTCDay() !== 1) {
+    throw new Error(`Zyklus-Anker ${anker} ist kein Montag.`);
+  }
 }
 if (wochenThemen.length !== 8) {
   throw new Error("Der Zyklus braucht genau 8 Themenwochen.");
@@ -99,60 +104,84 @@ if (wochenThemen.some((t, i) => t.nr !== i + 1)) {
   throw new Error("wochenangebote.json: Themen müssen nach nr 1–8 sortiert sein.");
 }
 
-/**
- * Thema für einen beliebigen Montag – auch vor dem Anker (das doppelte
- * Modulo fängt negative Wochendifferenzen ab) und über 2026 hinaus.
- */
-export function themaFuerMontag(montagIso: string): WochenThema {
-  const diffWochen = Math.round(
-    (utcMs(montagIso) - utcMs(ANKER_MONTAG)) / WOCHE_MS,
-  );
-  const index = (((ANKER_THEMA_NR - 1 + diffWochen) % 8) + 8) % 8;
+/** Kalendertag in Kiel, unabhängig von der Zeitzone des Besuchers. */
+export function kielTagIso(zeit: Date = new Date()): string {
+  const teile = new Intl.DateTimeFormat("de-DE", {
+    timeZone: "Europe/Berlin",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(zeit);
+  const wert = (typ: Intl.DateTimeFormatPartTypes) =>
+    teile.find((teil) => teil.type === typ)?.value;
+  return `${wert("year")}-${wert("month")}-${wert("day")}`;
+}
+
+/** Thema für jeden Tag; Sonderwechsel am 01.01.2027 vor dem neuen Zyklus. */
+export function themaFuerDatum(tagIso: string): WochenThema {
+  if (tagIso >= NEUJAHR_ISO && tagIso < ANKER_2027_MONTAG) {
+    return wochenThemen[0];
+  }
+  const neu = tagIso >= ANKER_2027_MONTAG;
+  const anker = neu ? ANKER_2027_MONTAG : ANKER_MONTAG;
+  const themaNr = neu ? ANKER_2027_THEMA_NR : ANKER_THEMA_NR;
+  const diffWochen = Math.floor((utcMs(tagIso) - utcMs(anker)) / WOCHE_MS);
+  const index = (((themaNr - 1 + diffWochen) % 8) + 8) % 8;
   return wochenThemen[index];
 }
 
+export function themaFuerMontag(montagIso: string): WochenThema {
+  return themaFuerDatum(montagIso);
+}
+
 export type KalenderWoche = {
-  /** ISO-Kalenderwoche, 2026 hat 53. */
+  /** ISO-Kalenderwoche; die zwei Jahreswechsel-Zeilen teilen sich KW 53. */
   kw: number;
+  /** Angebotsbeginn und -ende; am Jahreswechsel auch Freitag bzw. Donnerstag. */
   montagIso: string;
   sonntagIso: string;
   /** "13.07. – 19.07." bzw. mit Jahr am Jahresrand ("29.12.2025 – 04.01."). */
   zeitraum: string;
-  /** 1–12: Monat des Donnerstags der Woche (ISO-Regel) – für die Gruppierung. */
+  /** 1–12: Monat des Angebotsbeginns; Jahreswechsel gruppiert im Januar. */
   monat: number;
   /** Referenz auf wochenThemen (schlank halten: 53 Wochen × volle Angebote wären Ballast). */
   themaNr: number;
   hinweis?: string;
 };
 
-/** Alle ISO-Kalenderwochen des KALENDER_JAHRs mit zugeordnetem Thema. */
+/** Bestätigte Angebotszeiträume 2027 plus die Übergangstage aus 2026. */
 export function kalenderWochen(): KalenderWoche[] {
   const start = kw1Montag(KALENDER_JAHR);
   const anzahl = Math.round((kw1Montag(KALENDER_JAHR + 1) - start) / WOCHE_MS);
+  const jahresende = Date.UTC(KALENDER_JAHR, 11, 31);
 
   const [gTag, gMonat] = betrieb.oeffnungszeiten.geschlossenAm
     .split(".")
     .map(Number);
   const geschlossenMs = Date.UTC(KALENDER_JAHR, gMonat - 1, gTag);
 
-  return Array.from({ length: anzahl }, (_, i) => {
-    const montagMs = start + i * WOCHE_MS;
-    const sonntagMs = montagMs + 6 * TAG_MS;
-    const donnerstagMs = montagMs + 3 * TAG_MS;
-    const montagIso = isoAusUtc(montagMs);
-
+  function zeile(kw: number, beginn: number, ende: number, monat?: number): KalenderWoche {
+    const beginnIso = isoAusUtc(beginn);
     return {
-      kw: i + 1,
-      montagIso,
-      sonntagIso: isoAusUtc(sonntagMs),
-      zeitraum: `${formatKurz(montagMs)} – ${formatKurz(sonntagMs)}`,
-      monat: new Date(donnerstagMs).getUTCMonth() + 1,
-      themaNr: themaFuerMontag(montagIso).nr,
-      ...(montagMs <= geschlossenMs && geschlossenMs <= sonntagMs
-        ? {
-            hinweis: `Am ${betrieb.oeffnungszeiten.geschlossenAm} haben wir zu.`,
-          }
+      kw,
+      montagIso: beginnIso,
+      sonntagIso: isoAusUtc(ende),
+      zeitraum: `${formatKurz(beginn)} – ${formatKurz(ende)}`,
+      monat: monat ?? new Date(beginn).getUTCMonth() + 1,
+      themaNr: themaFuerDatum(beginnIso).nr,
+      ...(beginn <= geschlossenMs && geschlossenMs <= ende
+        ? { hinweis: `Am ${betrieb.oeffnungszeiten.geschlossenAm} haben wir zu.` }
         : {}),
     };
-  });
+  }
+
+  return [
+    // Übergang sichtbar lassen, wenn der neue Kalender noch im Dezember online geht.
+    zeile(53, utcMs("2026-12-28"), utcMs("2026-12-31"), 1),
+    zeile(53, utcMs("2027-01-01"), utcMs("2027-01-03"), 1),
+    ...Array.from({ length: anzahl }, (_, i) => {
+      const beginn = start + i * WOCHE_MS;
+      return zeile(i + 1, beginn, Math.min(beginn + 6 * TAG_MS, jahresende));
+    }),
+  ];
 }

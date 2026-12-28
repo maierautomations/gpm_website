@@ -7,7 +7,8 @@ import { TelefonIcon } from "@/components/icons";
 import { betrieb } from "@/lib/betrieb";
 import {
   KALENDER_JAHR,
-  themaFuerMontag,
+  kielTagIso,
+  themaFuerDatum,
   type KalenderWoche,
   type WochenThema,
 } from "@/lib/wochenangebote";
@@ -35,33 +36,18 @@ const MONATE = [
 
 const AKTUELLE_WOCHE_ID = "aktuelle-woche";
 
-function padZwei(n: number): string {
-  return String(n).padStart(2, "0");
-}
-
-// Lokale Getter statt toISOString(): UTC würde zwischen 23 und 0 Uhr
-// deutscher Zeit auf den falschen Tag kippen.
-function lokalIso(d: Date): string {
-  return `${d.getFullYear()}-${padZwei(d.getMonth() + 1)}-${padZwei(d.getDate())}`;
-}
-
-/**
- * "Heute" gibt es erst nach dem Mounten (useEffect) – Server-HTML und
- * erster Client-Render bleiben identisch, kein Hydration-Mismatch.
- */
-function useHeute(): { tagIso: string; montagIso: string } | null {
-  const [heute, setHeute] = useState<{
-    tagIso: string;
-    montagIso: string;
-  } | null>(null);
-
+/** Datum nach dem Mounten ermitteln, damit keine Hydration-Abweichung entsteht. */
+function useHeute(): { tagIso: string } | null {
+  const [heute, setHeute] = useState<{ tagIso: string } | null>(null);
   useEffect(() => {
-    const jetzt = new Date();
-    const montag = new Date(jetzt);
-    montag.setDate(jetzt.getDate() - ((jetzt.getDay() || 7) - 1));
-    setHeute({ tagIso: lokalIso(jetzt), montagIso: lokalIso(montag) });
+    const aktualisieren = () => {
+      const tagIso = kielTagIso();
+      setHeute((vorher) => vorher?.tagIso === tagIso ? vorher : { tagIso });
+    };
+    aktualisieren();
+    const timer = window.setInterval(aktualisieren, 30_000);
+    return () => window.clearInterval(timer);
   }, []);
-
   return heute;
 }
 
@@ -100,8 +86,7 @@ export function DieseWocheBox({
   const thema = aktuelleWoche
     ? themen[aktuelleWoche.themaNr - 1]
     : undefined;
-  // heute liegt außerhalb des Kalenderjahres (z. B. 2027): Zyklus läuft
-  // rechnerisch weiter, aber ohne Preise – die gelten nur für 2026 sicher.
+  // Außerhalb des bestätigten Planers: nur der rechnerische Zyklus, keine Preise.
   const ausserhalb = heute !== null && !aktuelleWoche;
 
   return (
@@ -117,7 +102,7 @@ export function DieseWocheBox({
             {thema.name}
           </p>
           <p className="mt-1 text-sm text-ink-mute">
-            Gilt Montag bis Sonntag, täglich{" "}
+            Gültig: {aktuelleWoche.zeitraum} · täglich{" "}
             {betrieb.oeffnungszeiten.taeglich}.
             {aktuelleWoche.hinweis ? ` ${aktuelleWoche.hinweis}` : ""}
           </p>
@@ -135,10 +120,10 @@ export function DieseWocheBox({
       ) : ausserhalb && heute ? (
         <>
           <p className="mt-1 font-display text-4xl font-bold uppercase tracking-wide md:text-5xl">
-            {themaFuerMontag(heute.montagIso).name}
+            {themaFuerDatum(heute.tagIso).name}
           </p>
           <p className="mt-2 max-w-2xl text-lg text-ink-soft">
-            {themaFuerMontag(heute.montagIso).kurz}
+            {themaFuerDatum(heute.tagIso).kurz}
           </p>
           <p className="mt-1 text-sm text-ink-mute">
             Du schaust auf den Kalender {KALENDER_JAHR} – ruf im Zweifel kurz
@@ -151,7 +136,7 @@ export function DieseWocheBox({
       ) : (
         // Vor dem Mounten (und ohne JS): neutraler Text statt falscher Woche.
         <p className="mt-2 max-w-2xl text-lg text-ink-soft">
-          Jeden Montag wechselt das Thema. Welche Woche gerade dran ist,
+          Normalerweise wechselt das Thema montags. Zum 1. Januar gilt ein Sonderwechsel. Welche Woche gerade dran ist,
           siehst du unten im Kalender – oder ruf kurz an:{" "}
           <a
             href={betrieb.telefon.link}
@@ -194,10 +179,10 @@ export function WochenKalender({
             <ul className="mt-2 divide-y divide-cream-deep border-2 border-cream-deep bg-white">
               {monatsWochen.map((woche) => {
                 const thema = themen[woche.themaNr - 1];
-                const istAktuell = aktuelleWoche?.kw === woche.kw;
+                const istAktuell = aktuelleWoche?.montagIso === woche.montagIso;
                 return (
                   <li
-                    key={woche.kw}
+                    key={woche.montagIso}
                     id={istAktuell ? AKTUELLE_WOCHE_ID : undefined}
                     aria-current={istAktuell ? "date" : undefined}
                     className={istAktuell ? "bg-maier-rot-hell" : undefined}
